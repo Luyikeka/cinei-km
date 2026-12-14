@@ -10,6 +10,7 @@ averaged per cell and hour. Outputs:
 """
 import os as _os  # site paths come from the environment, see config/paths.env.example
 CINEI_WORK = _os.environ.get("CINEI_WORK", "/path/to/cinei_work")
+import datetime as _dt
 import json
 import sys
 import numpy as np
@@ -27,11 +28,12 @@ S8 = CINEI_WORK + '/s8_icon'
 OBS = CINEI_WORK + '/obs/cnemc/processed/cnemc_2021-01.nc'
 HOX = CINEI_WORK + '/voc_data/geoscf_3d_hox/{}.nc'
 RUNS = ['S8_LBCFIX_48H', 'S8_48H', 'GEOS-CF']
-TAG = 'p3_cnemc'          # output prefix; argv: RUN,RUN,...,GEOS-CF TAG (REPORT 18.5: same design, other runs)
+TAG = 'p3_cnemc'          # output prefix; argv: RUN,RUN,...,GEOS-CF TAG [START HOURS] (REPORT 18.5: same design, other runs)
 REGIONS = {'domain': None, 'NCP': (113., 120., 34., 41.), 'YRD': (118., 123., 29., 33.),
            'PRD': (112., 115.5, 21.5, 24.), 'Sichuan Basin': (102.5, 107.5, 28.5, 32.5)}
 SPECIES = [('O3', 'ppb'), ('NO2', 'ppb'), ('CO', 'ppm'), ('Ox', 'ppb')]
 NH = 24
+START = _dt.datetime(2021, 1, 19, 0)   # first hour of the window; argv 3 (YYYY-MM-DDTHH) and 4 (hours) change it
 SLOT = {'S8_LBCFIX_48H': '#2a78d6', 'S8_48H': '#eb6834', 'GEOS-CF': '#1baf7a',
         'S8_AERCLIM_48H': '#eda100', 'S8_AERX_48H': '#e87ba4'}
 INK, INK2, GRID, SURF = '#1f1f1e', '#5f5e5a', '#e4e3df', '#fcfcfb'
@@ -66,9 +68,12 @@ def main():
     lat, lon, ctrl = A.grid()
     o = nc.Dataset(OBS)
     t = nc.num2date(o['time'][:], o['time'].units, only_use_cftime_datetimes=False)
-    t0 = [i for i, x in enumerate(t) if (x.year, x.month, x.day, x.hour) == (2021, 1, 19, 0)][0]
+    t0 = [i for i, x in enumerate(t) if (x.year, x.month, x.day, x.hour) == (START.year, START.month, START.day, START.hour)][0]
     tw = slice(t0, t0 + NH)
-    assert (t[t0 + NH - 1].day, t[t0 + NH - 1].hour) == (19, 23)
+    end = START + _dt.timedelta(hours=NH - 1)
+    assert end.date() == START.date(), 'the window must lie within one daily output file'
+    assert (t[t0 + NH - 1].day, t[t0 + NH - 1].hour) == (end.day, end.hour)
+    h0 = START.hour
     slat, slon = np.ma.filled(o['lat'][:], np.nan).astype(float), np.ma.filled(o['lon'][:], np.nan).astype(float)
     sid = np.asarray(o['station'][:])
     ok_pos = np.isfinite(slat) & np.isfinite(slon)
@@ -119,18 +124,25 @@ def main():
     pos = {c: k for k, c in enumerate(allc)}
     mod = {}
     for run in [r for r in RUNS if r != 'GEOS-CF']:
-        f = [x for x in A.files(run) if '20210119T000000Z' in x][0]
+        f = [x for x in A.files(run) if f'{START:%Y%m%d}T000000Z' in x][0]
         d = nc.Dataset(f)
-        tt = d['time'][:]
-        assert tt.size == NH and abs(tt[0] - 20210119.) < 1e-6 and abs(tt[-1] - (20210119. + 23. / 24.)) < 1e-4
+        tt = d['time'][h0:h0 + NH]
+        day = float(f'{START:%Y%m%d}')
+        assert tt.size == NH and abs(tt[0] - (day + h0 / 24.)) < 1e-4 and abs(tt[-1] - (day + (h0 + NH - 1) / 24.)) < 1e-4
         k = -1
-        mod[run] = {'O3': np.asarray(d['O3_full'][:, k, allc], float) * 1e9,
-                    'NO2': np.asarray(d['NO2_full'][:, k, allc], float) * 1e9,
-                    'CO': np.asarray(d['CO_full'][:, k, allc], float) * 1e6}
+        mod[run] = {'O3': np.asarray(d['O3_full'][h0:h0 + NH, k, allc], float) * 1e9,
+                    'NO2': np.asarray(d['NO2_full'][h0:h0 + NH, k, allc], float) * 1e9,
+                    'CO': np.asarray(d['CO_full'][h0:h0 + NH, k, allc], float) * 1e6}
         d.close()
-    g18, g19 = nc.Dataset(HOX.format('20210118')), nc.Dataset(HOX.format('20210119'))
-    assert g18['time'].units == 'hours since 2021-01-18 00:30:00' and int(g18['time'][23]) == 23
-    assert g19['time'].units == 'hours since 2021-01-19 00:30:00' and float(g19['lev'][-1]) == 72.
+    # hour ending at H: record stamped H-0:30, i.e. record (H - 1 h).hour of the file of the day of H - 1 h
+    recs = [START + _dt.timedelta(hours=h - 1) for h in range(NH)]
+    gf = {}
+    for r in recs:
+        if f'{r:%Y%m%d}' not in gf:
+            gf[f'{r:%Y%m%d}'] = nc.Dataset(HOX.format(f'{r:%Y%m%d}'))
+            gx = gf[f'{r:%Y%m%d}']
+            assert gx['time'].units == f'hours since {r:%Y-%m-%d} 00:30:00' and int(gx['time'][23]) == 23 and float(gx['lev'][-1]) == 72.
+    g19 = gf[f'{recs[-1]:%Y%m%d}']
     glat, glon = g19['lat'][:], g19['lon'][:]
     gj = np.rint((lat[allc] - glat[0]) / (glat[1] - glat[0])).astype(int)
     gi = np.rint((lon[allc] - glon[0]) / (glon[1] - glon[0])).astype(int)
@@ -139,14 +151,14 @@ def main():
     for sp, var, sc in (('O3', 'o3', 1e9), ('NO2', 'no2', 1e9), ('CO', 'co', 1e6)):
         assert g19[var].units == 'mol mol-1'
         # hour ending at H: record stamped H-0:30 -> H=00Z is 18T23:30, H=1..23 are 19T00:30..22:30
-        a = np.concatenate([np.asarray(g18[var][23:24, -1], float), np.asarray(g19[var][0:23, -1], float)], 0)
+        a = np.stack([np.asarray(gf[f'{r:%Y%m%d}'][var][r.hour, -1], float) for r in recs], 0)
         mod['GEOS-CF'][sp] = a[:, gj, gi] * sc
     for run in RUNS:
         mod[run]['Ox'] = mod[run]['O3'] + mod[run]['NO2']
 
     # metrics
     res = {'mapping': mapping, 'metrics': {}, 'diurnal': {}, 'o3_afternoon': {}}
-    aft = np.arange(4, 8)                                               # 04-07 UTC = 12-15 LST
+    aft = np.array([h for h in range(NH) if 4 <= h0 + h <= 7])          # 04-07 UTC = 12-15 LST
     for sp, unit in SPECIES:
         cs = cells_sp[sp]
         ix = np.array([pos[c] for c in cs])
@@ -236,7 +248,8 @@ def main():
 def figures(res, lat, lon, ctrl):
     plt.rcParams.update({'font.size': 8, 'axes.edgecolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2,
                          'text.color': INK, 'axes.facecolor': SURF, 'figure.facecolor': SURF})
-    lst = (np.arange(NH) + 8) % 24 + np.where(np.arange(NH) + 8 >= 24, 24, 0)       # 8 ... 31
+    hh = np.arange(NH) + START.hour
+    lst = (hh + 8) % 24 + np.where(hh + 8 >= 24, 24, 0)       # 8 ... 31
     fig, axs = plt.subplots(len(SPECIES), len(REGIONS), figsize=(16, 11), sharex=True)
     for i, (sp, unit) in enumerate(SPECIES):
         for j, reg in enumerate(REGIONS):
@@ -244,7 +257,7 @@ def figures(res, lat, lon, ctrl):
             dd = res['diurnal'][f'{reg}|{sp}']
             for run in RUNS:
                 if run in dd:
-                    ax.plot(lst, dd[run], color=SLOT[run], lw=2, label=run)
+                    ax.plot(lst, dd[run], color=SLOT.get(run, '#7a5cc4'), lw=2, label=run)   # runs without an assigned colour share one
             ax.plot(lst, dd['obs'], 'o-', color=INK, lw=1.2, ms=4, mec=SURF, label='CNEMC', zorder=5)
             n = res['metrics'][f'{reg}|{sp}']['n_cells']
             ax.set_title(f'{reg}: {sp} [{unit}]  ({n} cells)', fontsize=9, loc='left')
@@ -292,4 +305,6 @@ def figures(res, lat, lon, ctrl):
 if __name__ == '__main__':
     if len(sys.argv) > 2:
         RUNS, TAG = sys.argv[1].split(','), sys.argv[2]
+    if len(sys.argv) > 4:
+        START, NH = _dt.datetime.strptime(sys.argv[3], '%Y-%m-%dT%H'), int(sys.argv[4])
     main()

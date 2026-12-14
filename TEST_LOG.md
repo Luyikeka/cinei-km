@@ -1,0 +1,55 @@
+# Reproducibility test log (50 km), branch repro-fixes
+
+Date: 2026-12-14. Clone of https://github.com/Luyikeka/cinei-km at 5e21820.
+Work root `work/` inside the clone (git-excluded): inputs are symbolic links to
+the existing files on Levante, every output is written below `work/`. After the
+tests, no file in the linked original directories was newer than the start of
+the test. Runs use the existing conda environment `cinei_v21` (same software as
+the original products); `environment.yml` was not used to build an environment.
+Stage 1 (GEE) and stage 2 (province masks) were not rerun; the mechanism route
+(CAABA/MECCA, KPP) was not rerun, the existing KPP modules
+(`s8_icon/gen/for_icon`) were passed to `apply_patches.sh`.
+
+## Results
+
+| Test | Compared | Result |
+|---|---|---|
+| T1 | `NOX_xgboost_005deg_2020_v4.nc` (10 variables), `pred_01_*.npz`, `anchored_005_*.npz`, `anchors.json`, `grids.npz`, `test6b_subcell.json` | all bitwise identical; sector totals equal, max abs and max relative cell difference 0. The models were retrained in the job (the pipeline keeps no saved models). |
+| T2 | `S8_OEM_MEIC2021_CINEI_R03B05.nc` used by S8_M2AER_DEPNOX_48H, 161 variables | all 161 bitwise identical; only the global attributes `source`, `speciation`, `target_grid` differ (paths). Intermediate files also bitwise identical in all variables: five 0.05 deg products, profile sets, `VOC_cinei_ZONDA_2021.nc` (49), `VOCCO_NOXMEIC2021_DH_ZONDA_2021.nc` (75), `VOCCO_NOXMEIC2021_DH_R03B05_2021.nc` (75), `s8_oem_factors.csv`. |
+| T3 | patched tree against `s8_icon/icon-src-s8-p10`; 6 h run `T3_REPRO_6H` against S8_M2AER_DEPNOX_48H | patched tree: no file differs. Build 14 min. Output: all 56 variables bitwise identical at h00, h01, h03 and h06. The reference file has 11 more output variables (photo3, photo4, photo9, art_full_chemistry_o3_col, clc, qc, qi, tqc, tqi, albdif, cosmu0) that the script in the repository does not write. The reference used the binary without patch 10 (icon.S8_p09); the test binary has patch 10. |
+| T4 | `cnemc_compare.py` on `T3_REPRO_6H`, window 2021-01-18 01-06 UTC | tables, JSON and both figures written, exit 0; every metric of the T3 run equals that of the reference run in the same window. Needed fixes F9 and F10. With the default window the changed script gives the same tables and JSON as the unchanged script; against the existing `p6_cnemc_metrics.json` the region values are equal and the domain values differ by at most 5e-16 relative (same with the unchanged script). |
+
+Node-hours: 0.32 in total (build 0.238, 6 h run 0.063, five pre-processing jobs on the interactive partition 0.016).
+
+## Fixes (what failed, the fix)
+
+| # | Where | What failed | Fix |
+|---|---|---|---|
+| F1 | batch scripts of stages 1, 3, 5 | `conda activate ${CONDA_ROOT}/envs/cinei_v21` is hard-coded; the README creates an environment named `cinei-icon-workflow` | scripts activate `${CINEI_CONDA_ENV:-cinei-icon-workflow}`; variable added to `config/paths.env.example` |
+| F2 | README quick start | `sbatch` fails: account `CHANGE_ME`; the `--output` directory does not exist and Slurm does not create it | README: use `sbatch -A <account>` and create the log directory first |
+| F3 | `docs/05_icon_mapping.md` | the eight Python steps are listed without working directory and arguments; `make_oem_profiles_china.py` has required arguments; the gate files go to a relative path | new `05_icon_mapping/slurm/products.sh` with the original calls, run from `$CINEI_WORK/icon-sens`; docs updated |
+| F4 | `build_oem_profiles.py`, `build_voc_oem.py` | `static/emep_country_codes.yaml` is not in the repository | added as `05_icon_mapping/static/emep_country_codes.yaml`; docs say where to copy it |
+| F5 | `build_voc_oem.sh`, `upscale_oem_r03b05.sh` | the validators read `inputs/xml/tracers_voc_oem.xml`, `tracers_voc_emis_fs_tagged_sec.xml`, `tracers_voc_noemis_fs_tagged_sec.xml`, which are not in the repository | the three files added in `05_icon_mapping/xml/`; docs say where to copy them |
+| F6 | `co_oem_dh.sh` | `cd $CINEI_WORK/icon-sens-dev` fails when the directory does not exist | `mkdir -p` before `cd` |
+| F7 | `docs/05_icon_mapping.md`, `build_s8_oem.py` | no command for the 50 km S8 emission file; the script reads `s8_icon/gen/mecca_tracers.xml`, which the repository keeps in `06_iconart_interface/xml/` | command added to the docs; default path points to the file in the repository |
+| F8 | `build_p10.sbatch`, run scripts, `docs/06_iconart_interface.md` | build script checks files of the original layout (`s8_icon/patches`, `icon.S8_p07`) and stops; source and build paths are fixed; the settings of S8_M2AER_DEPNOX_48H are not documented | the two checks removed; `ICON_SRC` / `ICON_BUILD` overrides in build and run scripts; docs give the environment settings of the run |
+| F9 | `cnemc_compare.py` | the window is fixed to 2021-01-19, 24 h, so a 6 h output cannot be evaluated | optional arguments `START HOURS`; defaults unchanged. This is a code change beyond a path fix: the selection of hours is now a parameter, the calculation is the same |
+| F10 | `cnemc_compare.py` | `KeyError` in the figure for a run name without a colour in `SLOT` (after the tables are written) | fallback colour |
+| F11 | `docs/05_icon_mapping.md`, `docs/07_evaluation.md` | docs say the output files name their arguments (they name the generator only) and that the profile set `china` is built (only `china_dh` is); the output directory `s8_icon/figures` must exist | text corrected |
+
+## Not fixed, for the author to decide
+
+- `build_s8_oem.py` needs `caaba-mecca/speciation/s7_emission_factors.csv` and
+  `species_map.csv`. They are not in the repository; I did not add them because
+  I do not know whether their content (MIR values, mass fractions) may be
+  published. Without them stage 5 cannot produce the S8 file.
+- `build_voc_oem.py` reads the VOC table from `$HOME/cinei_package/...` and the
+  Natural Earth shapefile; both are now named in the docs, not included.
+- `run_s8_smoke_r03b05.sbatch` does not write the 11 extra diagnostic variables
+  that the reference run has.
+- `config/paths.env.example` and `environment.yml` still use the name
+  `cinei-icon-workflow`; the repository is now `cinei-km`.
+- `mecca_tracers.xml` in the top directory is an empty tracer list (103 bytes).
+- The table headings of `cnemc_compare.py` say "day 2" for any window.
+- `heating_profile.py` and `geoscf_to_icon_bc.py` contain Levante paths of CDO
+  and of the ERA5 pool.

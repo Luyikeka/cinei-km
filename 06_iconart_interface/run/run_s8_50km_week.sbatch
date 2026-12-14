@@ -35,8 +35,9 @@ set -o pipefail
 ulimit -s unlimited
 ulimit -c 0
 
-BUILD=${CINEI_WORK}/icon-build-s8
-SRC=${CINEI_WORK}/s8_icon/icon-src-s8
+# ICON_SRC = source tree patched with ../apply_patches.sh, ICON_BUILD = its build directory
+BUILD=${ICON_BUILD:-${CINEI_WORK}/icon-build-s8}
+SRC=${ICON_SRC:-${CINEI_WORK}/s8_icon/icon-src-s8}
 S8=${CINEI_WORK}/s8_icon
 REPO=${CINEI_WORK}/icon-sens
 GRIDDIR=${CINEI_WORK}/grids/china_lam_zonda_r03b05/zonda_output_china_lam_cinei_r03b05/data/DOM01

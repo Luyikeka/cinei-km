@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tracers SYSTEM "tracers.dtd">
+
+<!--
+  VOC_BC_5KM: the OH cross-check of docs/icon_interface_voc.md sections 5 to 7.
+  Derived from tracers_nox_ohchem.xml, the configuration that ran clean as
+  SMOKE_OH_5KM (job 27322550).
+
+  Purpose: no emissions at all. The three ART-representable anthropogenic VOC
+  tracers are initialised from GEOS-CF and fed at the lateral boundary from
+  GEOS-CF, and their decay is compared against the offline OH lifetimes in
+  voc/outputs/tau_summary.csv while ART's own OH diagnostic (OH_Nconc) is
+  compared against the GEOS-CF OH that produced those lifetimes.
+
+  DIFFERENCES FROM tracers_nox_ohchem.xml:
+    - NOX_TOT and TRNO2 removed: they exist only to carry OEM emissions, and
+      this run has none. No oem_* keys appear anywhere below, and the run
+      script links no emission file and writes no &oemctrl_nml.
+    - TRC2H6, TRC3H8, TRCH3COCH3 added with c_solve = OH, so ART's OH
+      chemistry destroys them with its own JPL rate constants (the same
+      constants the offline tau fields used: see docs/icon_interface_voc.md
+      section 1).
+    - Those three carry <latbc>file</latbc>, so ICON reads their boundary
+      values by NAME from the merged forcing files
+      (src/io/atmo/mo_async_latbc.f90:917-939), and init_mode 1 with
+      init_name, so ART reads their initial field from the GEOS-CF chem-init
+      file under iart_init_gas = 4
+      (externals/art/chem_init/mo_art_vinterp_chem_init.f90:135).
+
+  ACTIVATION CONTRACT (mo_art_chem_init_meta): any c_solve = OH tracer
+  requires TRCH4 and TRCO, also c_solve = OH, to be present. Both are here.
+
+  CO AND CH4 COME FROM THE CHEM-INIT FILE TOO (decision 2026-09-20). Under
+  iart_init_gas = 4 ART calls art_init_chemtracer_ext, which fills only
+  init_mode = 1 tracers. TRO3 and TRCH4 still receive climatology outside that
+  branch (mo_art_collect_atmo_state.f90:1067 and :1083, guarded on
+  iart_init_gas /= 0) but TRCO does NOT: with init_mode = 0 it would start at
+  ZERO, and CO is an OH sink, so an empty CO field biases OH HIGH, corrupting
+  the very comparison this run exists to make. TRCO and TRCH4 therefore carry
+  init_mode 1 and are read from the GEOS-CF chem-init file, which also replaces
+  the CH4 climatology with an analysis. They ALSO carry <latbc>file</latbc>
+  (added 2026-09-20): initialising them correctly and then giving them no
+  inflow would let 72 h of advection drain the interior and bias OH high by
+  the same mechanism, just more slowly. All five tracers are therefore both
+  initialised and fed from GEOS-CF; only TRO3 is not.
+
+  TRO3 keeps init_mode 0 and takes ART's ozone climatology, as in SMOKE_OH_5KM.
+
+  <lifetime> IS MANDATORY for every c_solve = OH or lt tracer. Omitting it
+  aborts at startup: OH_init_arrays does opt_meta%get('lifetime') and calls
+  finish with "Lifetime missing for <tracer>"
+  (mo_art_chem_types_param.f90:645-654). The first pre-flight, job 27576449,
+  died there in 24 s. The value is the CONSTANT destruction timescale used
+  ONLY above the level where CH4 exceeds 1 ppm: for jk < level_CH4_gt_1ppm
+  ART sets des = 1/lifetime, and from that level down to the surface it uses
+  the interactive OH with the JPL bimolecular rate
+  (mo_art_chem_types_param.f90:748-762). With a 23 km model top that region is
+  thin and these species are negligible there, so the run's science does not
+  turn on the exact number.
+  TRCH4 25920000 s, TRCO 25920000 s and TRO3 1555200 s are taken unchanged
+  from tracers_nox_ohchem.xml, the configuration that ran as SMOKE_OH_5KM.
+  TRC2H6 5184000 s (60 d), TRC3H8 1209600 s (14 d) and TRCH3COCH3 1296000 s
+  (15 d) are textbook global-mean lifetimes, used here only as that
+  above-the-1-ppm-level fallback.
+  TRFS (added 2026-10-04) is the free-stream test tracer: passive, exactly 1
+  in the chem-init and exactly 1 in every boundary file, no chemistry, no
+  emissions, no deposition. A monotone transport scheme leaves it at 1, so
+  any departure is the transport path creating structure from nothing.
+  mol_weight = 2.897E-2 is amd, dry air, so that ART's chem-init conversion
+  vmr * mol_weight / amd (mo_art_chem_types.f90:395) and the raw latbc read
+  both deliver exactly 1 and the output stream shows exactly 1.
+  Primary pass criterion for C' and A: every cell within [0.99, 1.01] at
+  every level and stamp. Pre-flight: exactly 1 at t0, within 1e-6 at hour 1.
+
+  NOTE ON THIS COMMENT'S POSITION: it is outside <tracers> on purpose.
+  art_check_tracer_children_xml compares tixiGetNumberOfChilds against
+  tixiGetNamedChildrenCount(...,'chemtracer') under /tracers
+  (mo_art_read_xml.f90:166-181), and TiXI counts a comment node as a child,
+  so a comment INSIDE <tracers> aborts every rank with "There are elements
+  that are not called chemtracer in tracers.xml". Cost one 8-node job,
+  27882705, on 2026-10-04.
+  EMISSION PHASE (2026-10-10). This file is tracers_voc_ohchem_fs.xml with the
+  OEM emission keys of tracers_voc_oem.xml merged onto the three VOC species.
+  Each of TRC2H6, TRC3H8 and TRCH3COCH3 therefore carries, at once:
+    - oem_type/oem_cat/oem_vp/oem_tp/oem_tscale, so OEM injects CINEI emissions;
+    - init_mode 1 with init_name and latbc file, so it starts from and is fed
+      by GEOS-CF as in the emission-free runs;
+    - c_solve OH, so ART's OH chemistry removes it.
+  CO was added on 2026-10-11 and TRCO now carries the same OEM keys, reading the
+  CO_<GNFR>_TRCO variables of the combined emission file. Its initial and
+  boundary conditions stay GEOS-CF.
+
+  Each emitting tracer's oem_tp points at its OWN corrected temporal profile set,
+  GNFR_*_CO or GNFR_*_VOC, not at the shipped GNFR_*_CINEI. The shipped set is
+  the European GNFR table on a UTC clock, which for China is eight hours out of
+  phase, and its month-of-year shape is European. See
+  voc/notes/oem_temporal_profile_check.md. oem_vp still points at the CINEI
+  vertical set, which is neither species- nor time-zone-dependent.
+
+  TRCH4 and TRO3 carry no emissions. TRFS carries none either: it stays a pure
+  transport diagnostic, which is the whole point of keeping it in a run that now
+  has sources.
+
+  TRO3: GEOS-CF INITIAL STATE, GEOS-CF BOUNDARY, AND AN INERT PARAM CLASS
+  (2026-10-21). init_mode 1 with init_name TRO3 and latbc file have been in
+  place since the O3BC staging. c_solve is lt with <lifetime> 1.0E12 s, a
+  destruction rate of 1e-12 s-1. ART then takes the SIMPLIFIED branch of
+  art_implicit_methods_3d, which it uses for every des below 1e-10
+  (mo_art_chem_types_param.f90:346-349), so the field loses 4.5e-11 of itself
+  per 45 s step and 2.2e-07 over 60 h. That is sink-free for every purpose
+  here, and it is a param-class tracer while being so.
+
+  IT REPLACES c_solve = passive, which EMIS60 ran from 2026-10-18 to 10-21 and
+  which was wrong for a reason the old sink had masked. Both histories, because
+  the configuration has to satisfy both at once:
+
+  1. EMIS72's 18-day sink drained ozone 15.3 percent low over 72 h, 39.90 ppb
+     against GEOS-CF's 47.74, on a free-decay curve to 0.0002 (run note 20.3).
+     ICON's chemtracer lateral boundary is INCREMENTAL, grf_tend_tracer =
+     rdt*(latbc_new - latbc_prev) (mo_async_latbc_utils.f90:1582), added at
+     mo_advection_stepping.f90:510. It transmits the boundary data's CHANGES
+     and can never correct an accumulated offset, so ANY real sink accumulates
+     unopposed. Hence no meaningful sink.
+  2. c_solve = passive removes the sink AND both unit conversions, which is
+     what EMIS60 segment 1 then measured. A t_chem_meta_passive is not
+     converted by art_convert_tracers_vmr_mmr, whose SELECT TYPE carries
+     t_chem_meta_param and t_chem_meta_mecca and no default branch
+     (mo_art_chem_utils.f90:611-617), so the array keeps the chem-init's
+     mol mol-1; meanwhile the latbc path reads our kg kg-1 file raw
+     (mo_async_latbc_utils.f90:811) and adds it as the tendency. Every
+     increment was too large by M_O3/M_air = 1.6569, measured at 1.660 +/-
+     0.003 against that prediction with TRCH4 and TRFS at 1.000 in the same
+     rows (run note 22, job 28305882).
+
+  An inert lifetime satisfies both: param class, so vmr in and vmr out and the
+  kg kg-1 boundary is converted exactly as it is for the five OH species; and
+  no sink to accumulate. EVERY LATBC FILE STAYS kg kg-1.
+
+  DO NOT SET THIS TRACER PASSIVE AGAIN unless its latbc file is rewritten in
+  mol mol-1 in the same change. c_solve is a units setting as much as a
+  chemistry setting.
+
+  ART still reads its OH ozone from this tracer under irad_o3 = 10
+  (mo_art_chemtracer.f90:181-184), so this also keeps a drifting ozone field
+  out of the OH calculation. NO UPSTREAM CHANGE IS REQUIRED.
+
+  <lifetime> is MANDATORY for c_solve = OH and = lt and is rejected as
+  unnecessary for neither; check_tracer_xml.py rule 4 requires it only for the
+  first two, and TRFS has run passive without one since 2026-10-04.
+
+  DISTRICT HEATING IS A 13TH OEM CATEGORY (2026-10-18). TRCO, TAGCO and TRNOX
+  carry thirteen names in oem_cat, oem_vp and oem_tp; everything else carries
+  twelve. The extra category is CO_DH_TRCO / NOX_DH_TRNOX, with vertical
+  profile GNFR_DH_CINEI (a copy of industry's) and temporal profiles
+  GNFR_DH_CO and GNFR_DH_NOX, whose month-of-year shape is heating degree days
+  inside the derived heating season. OEM resolves these names by
+  nf90_inq_varid and ncat_max is 400 (mo_art_oem_init.f90:113), so a 13th
+  category needs no source change; the three lists are index-paired per
+  tracer, so all three must have the same length for a given tracer and need
+  NOT match across tracers.
+
+  "DH" is deliberately not a GNFR letter. The free letters D, H, I and J all
+  mean something else in the GNFR nomenclature, and borrowing one would
+  mislabel the sector in a file other people will read.
+
+  The three VOC tracers keep twelve categories because the NMVOC product has
+  not been split: 供热 is still inside its industry field and still carries
+  industry's near-flat January factor. That is a stated inconsistency between
+  species in this file, bounded by heating's small share of NMVOC.
+
+  TAGGED EMISSION-ONLY TRACERS (2026-10-12, prepared for the NEXT run, not in
+  EMIS72). TAGCO, TAGC2H6, TAGC3H8 and TAGCH3COCH3 are copies of TRCO, TRC2H6,
+  TRC3H8 and TRCH3COCH3 with the SAME oem_* keys (same emission variables,
+  vertical and temporal profiles) and the same mol_weight, unit and transport,
+  but init_mode 0 (zero initial field, as TRNOX) and NO latbc tag (no lateral
+  inflow, as TRNOX). The ids do not carry the parent as a prefix because
+  check_tracer_xml.py rule 6 (and the latbc name match it protects against)
+  rejects TRCO_E-style names.
+
+  THEY ARE PASSIVE, AND THEY CANNOT BE OTHERWISE WITHOUT AN UPSTREAM CHANGE
+  (2026-10-20). They were written with c_solve = OH and the parent's lifetime,
+  so that parent minus tag would be the GEOS-CF initial and boundary
+  contribution AFTER the same chemistry. ICON refuses that configuration:
+
+    mo_art_chem_types:OH_get_destruct: no reaction rate of tracer TAGCO with
+    OH found. Please include it.
+
+  89 ranks, after ART had defined all twelve tracers. The mechanism is a
+  hard-coded dispatch on the tracer's own name:
+  OH_get_destruct does SELECT CASE (TRIM(tracer_name)) over exactly eleven
+  species (TRCO, TRCH4, TRCH3COCH3, TRC5H8, TRSO2, TRNO2, TRC2H6, TRC3H8,
+  TROCS, TRDMS, TRNH3, plus three CFCs on O1D) and calls finish on CASE DEFAULT
+  (mo_art_chem_types_param.f90:921-925). tracer_name is the XML id, read back
+  from the metadata storage key "name" that mo_art_read_xml.f90:580 fills from
+  the id attribute. So c_solve = OH REQUIRES the tracer to be named after a
+  species ART already knows, and a tagged copy under any other name is
+  impossible without adding its name to that SELECT CASE. We do not patch the
+  model.
+
+  WHAT THE PASSIVE TAGS MEAN, STATED PRECISELY: the emitted contribution with
+  NO chemical loss, i.e. an UPPER BOUND on the emitted part of the parent.
+  Parent minus tag is NOT the GEOS-CF contribution any more, because the two
+  are no longer chemistry-matched. Over 60 h the bound is tight for CO, whose
+  OH loss is a few percent, and loose for C3H8, whose boundary-layer OH loss is
+  of order 20 %. Nothing is pre-registered on them (evaluation plan A4.5), so
+  this costs no registered result. The chemistry-matched version is an upstream
+  request, not a configuration choice.
+-->
+<tracers>
+  <chemtracer id="TRCH4">
+    <transport type="char">hadv52aero</transport>
+    <lifetime type="real">25920000</lifetime>
+    <mol_weight type="real">1.604E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRCH4</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">OH</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRCO">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">CO_A_TRCO,CO_B_TRCO,CO_C_TRCO,CO_D_TRCO,CO_E_TRCO,CO_F_TRCO,CO_G_TRCO,CO_H_TRCO,CO_I_TRCO,CO_J_TRCO,CO_K_TRCO,CO_L_TRCO,CO_DH_TRCO</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_CO,GNFR_B_CO,GNFR_C_CO,GNFR_D_CO,GNFR_E_CO,GNFR_F_CO,GNFR_G_CO,GNFR_H_CO,GNFR_I_CO,GNFR_J_CO,GNFR_K_CO,GNFR_L_CO,GNFR_DH_CO</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">25920000</lifetime>
+    <mol_weight type="real">2.801E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRCO</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">OH</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRO3">
+    <transport type="char">hadv52aero</transport>
+    <lifetime type="real">1.0E12</lifetime>
+    <mol_weight type="real">4.800E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRO3</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRC2H6">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRC2H6,VOC_B_TRC2H6,VOC_C_TRC2H6,VOC_D_TRC2H6,VOC_E_TRC2H6,VOC_F_TRC2H6,VOC_G_TRC2H6,VOC_H_TRC2H6,VOC_I_TRC2H6,VOC_J_TRC2H6,VOC_K_TRC2H6,VOC_L_TRC2H6</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">5184000</lifetime>
+    <mol_weight type="real">3.007E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRC2H6</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">OH</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRC3H8">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRC3H8,VOC_B_TRC3H8,VOC_C_TRC3H8,VOC_D_TRC3H8,VOC_E_TRC3H8,VOC_F_TRC3H8,VOC_G_TRC3H8,VOC_H_TRC3H8,VOC_I_TRC3H8,VOC_J_TRC3H8,VOC_K_TRC3H8,VOC_L_TRC3H8</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">1209600</lifetime>
+    <mol_weight type="real">4.410E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRC3H8</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">OH</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRCH3COCH3">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRCH3COCH3,VOC_B_TRCH3COCH3,VOC_C_TRCH3COCH3,VOC_D_TRCH3COCH3,VOC_E_TRCH3COCH3,VOC_F_TRCH3COCH3,VOC_G_TRCH3COCH3,VOC_H_TRCH3COCH3,VOC_I_TRCH3COCH3,VOC_J_TRCH3COCH3,VOC_K_TRCH3COCH3,VOC_L_TRCH3COCH3</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">1296000</lifetime>
+    <mol_weight type="real">5.808E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRCH3COCH3</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">OH</c_solve>
+  </chemtracer>
+  <chemtracer id="TRFS">
+    <transport type="char">hadv52aero</transport>
+    <mol_weight type="real">2.897E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">1</init_mode>
+    <init_name type="char">TRFS</init_name>
+    <latbc type="char">file</latbc>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRNOX">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_A_TRNOX,NOX_B_TRNOX,NOX_C_TRNOX,NOX_D_TRNOX,NOX_E_TRNOX,NOX_F_TRNOX,NOX_G_TRNOX,NOX_H_TRNOX,NOX_I_TRNOX,NOX_J_TRNOX,NOX_K_TRNOX,NOX_L_TRNOX,NOX_DH_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_NOX,GNFR_B_NOX,GNFR_C_NOX,GNFR_D_NOX,GNFR_E_NOX,GNFR_F_NOX,GNFR_G_NOX,GNFR_H_NOX,GNFR_I_NOX,GNFR_J_NOX,GNFR_K_NOX,GNFR_L_NOX,GNFR_DH_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+  <chemtracer id="TAGCO">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">CO_A_TRCO,CO_B_TRCO,CO_C_TRCO,CO_D_TRCO,CO_E_TRCO,CO_F_TRCO,CO_G_TRCO,CO_H_TRCO,CO_I_TRCO,CO_J_TRCO,CO_K_TRCO,CO_L_TRCO,CO_DH_TRCO</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_CO,GNFR_B_CO,GNFR_C_CO,GNFR_D_CO,GNFR_E_CO,GNFR_F_CO,GNFR_G_CO,GNFR_H_CO,GNFR_I_CO,GNFR_J_CO,GNFR_K_CO,GNFR_L_CO,GNFR_DH_CO</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">2.801E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+  <chemtracer id="TAGC2H6">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRC2H6,VOC_B_TRC2H6,VOC_C_TRC2H6,VOC_D_TRC2H6,VOC_E_TRC2H6,VOC_F_TRC2H6,VOC_G_TRC2H6,VOC_H_TRC2H6,VOC_I_TRC2H6,VOC_J_TRC2H6,VOC_K_TRC2H6,VOC_L_TRC2H6</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">3.007E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+  <chemtracer id="TAGC3H8">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRC3H8,VOC_B_TRC3H8,VOC_C_TRC3H8,VOC_D_TRC3H8,VOC_E_TRC3H8,VOC_F_TRC3H8,VOC_G_TRC3H8,VOC_H_TRC3H8,VOC_I_TRC3H8,VOC_J_TRC3H8,VOC_K_TRC3H8,VOC_L_TRC3H8</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">4.410E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+  <chemtracer id="TAGCH3COCH3">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRCH3COCH3,VOC_B_TRCH3COCH3,VOC_C_TRCH3COCH3,VOC_D_TRCH3COCH3,VOC_E_TRCH3COCH3,VOC_F_TRCH3COCH3,VOC_G_TRCH3COCH3,VOC_H_TRCH3COCH3,VOC_I_TRCH3COCH3,VOC_J_TRCH3COCH3,VOC_K_TRCH3COCH3,VOC_L_TRCH3COCH3</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">5.808E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+  <chemtracer id="NOXA">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_A_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+  <chemtracer id="NOXB">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_B_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_B_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_B_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+  <chemtracer id="NOXC">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_C_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_C_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_C_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+  <chemtracer id="NOXF">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_F_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_F_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_F_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+  <chemtracer id="NOXDH">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_DH_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_DH_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+  <chemtracer id="NOXR">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_D_TRNOX,NOX_E_TRNOX,NOX_G_TRNOX,NOX_H_TRNOX,NOX_I_TRNOX,NOX_J_TRNOX,NOX_K_TRNOX,NOX_L_TRNOX</oem_cat>
+    <oem_vp type="char">GNFR_D_CINEI,GNFR_E_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_D_NOX,GNFR_E_NOX,GNFR_G_NOX,GNFR_H_NOX,GNFR_I_NOX,GNFR_J_NOX,GNFR_K_NOX,GNFR_L_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <lifetime type="real">86400</lifetime>
+    <mol_weight type="real">4.60055E-2</mol_weight>
+    <unit type="char">mol mol-1</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">lt</c_solve>
+  </chemtracer>
+</tracers>

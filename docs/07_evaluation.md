@@ -17,3 +17,10 @@ python figures/fig_5km_vs_50km.py
 sbatch satellite/trnox_tropomi.sh
 ```
 See the docstring of each script for its arguments.
+
+`cnemc/cnemc_compare.py RUN[,RUN...],GEOS-CF TAG [START HOURS]` reads the model
+output from `$CINEI_SCRATCH/s8_icon/<RUN>/` and writes to
+`$CINEI_WORK/s8_icon/figures/` (create it first) and
+`$CINEI_WORK/s8_icon/inputs/`. Without `START HOURS` the window is day 2
+(2021-01-19, 24 h); `START` (`YYYY-MM-DDTHH`) and `HOURS` select another window
+inside one daily output file. The table headings keep the words "day 2".

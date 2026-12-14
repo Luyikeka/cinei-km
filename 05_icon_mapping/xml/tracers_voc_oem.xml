@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tracers SYSTEM "tracers.dtd">
+
+<!--
+  VOC line, P3: the three ART-representable anthropogenic NMVOC tracers,
+  emitted by OEM from VOC_cinei_CHINA09V2_2021.nc.
+
+  Name resolution, the part that fails silently if wrong:
+    oem_cat -> variables in gridded_emissions_nc  (VOC_<GNFR>_<TRACER>)
+    oem_vp  -> variables in vertical_profile_nc   (GNFR_<GNFR>_CINEI)
+    oem_tp  -> variables in hour_of_day_nc / day_of_week_nc / month_of_year_nc
+                                                  (GNFR_<GNFR>_CINEI)
+  OEM resolves all three by nf90_inq_varid and pairs them BY POSITION, so the
+  three lists must have equal length and the same GNFR order. A name that does
+  not resolve yields an identically zero tracer: the run completes, the log is
+  clean, and the science is absent. That is a FAILURE, not a pass.
+
+  The vertical and temporal profiles are the NOx line's GNFR_<G>_CINEI files;
+  they are grid-independent and sector-based, not species-based, so they are
+  reused unchanged. No VOC-specific diurnal or vertical profile exists.
+
+  Sectors: A public power, B industry, C residential, E solvents, F road
+  transport, G shipping, L agriculture-other (open biomass burning). D, H, I, J
+  and K have no MEIC gridded counterpart and are present as zero fields,
+  because OEM requires every name in the list to resolve.
+
+  NOT INCLUDED HERE, and deliberately:
+    the inventory-only remainder VOC_<GNFR>_REST is in the emission file so the
+    product closes on total NMVOC mass, but it is not an ART species and no
+    oem_cat refers to it.
+
+  c_solve = passive is the Layer-3 plumbing configuration. For the OH
+  cross-check run, switch to c_solve = OH (which requires TRCH4 and TRCO as
+  c_solve = OH companions, per the activation contract in
+  mo_art_chem_init_meta) and add, per tracer,
+      <latbc type="char">file</latbc>
+      <init_mode type="int">1</init_mode>
+      <init_name type="char">TRC2H6</init_name>   (etc.)
+  together with iart_init_gas = 4 and the GEOS-CF chem-init file. See
+  docs/icon_interface_voc.md sections 5 and 6.
+-->
+<tracers>
+  <chemtracer id="TRC2H6">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRC2H6,VOC_B_TRC2H6,VOC_C_TRC2H6,VOC_D_TRC2H6,VOC_E_TRC2H6,VOC_F_TRC2H6,VOC_G_TRC2H6,VOC_H_TRC2H6,VOC_I_TRC2H6,VOC_J_TRC2H6,VOC_K_TRC2H6,VOC_L_TRC2H6</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">3.007E-2</mol_weight>
+    <unit type="char">none</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRC3H8">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRC3H8,VOC_B_TRC3H8,VOC_C_TRC3H8,VOC_D_TRC3H8,VOC_E_TRC3H8,VOC_F_TRC3H8,VOC_G_TRC3H8,VOC_H_TRC3H8,VOC_I_TRC3H8,VOC_J_TRC3H8,VOC_K_TRC3H8,VOC_L_TRC3H8</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">4.410E-2</mol_weight>
+    <unit type="char">none</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+
+  <chemtracer id="TRCH3COCH3">
+    <transport type="char">hadv52aero</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">VOC_A_TRCH3COCH3,VOC_B_TRCH3COCH3,VOC_C_TRCH3COCH3,VOC_D_TRCH3COCH3,VOC_E_TRCH3COCH3,VOC_F_TRCH3COCH3,VOC_G_TRCH3COCH3,VOC_H_TRCH3COCH3,VOC_I_TRCH3COCH3,VOC_J_TRCH3COCH3,VOC_K_TRCH3COCH3,VOC_L_TRCH3COCH3</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <mol_weight type="real">5.808E-2</mol_weight>
+    <unit type="char">none</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+</tracers>

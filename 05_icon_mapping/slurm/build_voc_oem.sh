@@ -19,7 +19,7 @@ set -euo pipefail
 LABEL=${1:-ZONDA}
 GRID=${2:-${CINEI_WORK}/grids/china_lam_zonda/zonda_output_china_lam_cinei_r02b09/data/DOM01/china_lam_cinei_r02b09_DOM01.nc}
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
-conda activate ${CONDA_ROOT}/envs/cinei_v21
+conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
 cd ${CINEI_WORK}/icon-sens
 python -u "${CINEI_REPO}/05_icon_mapping/src/build_voc_oem.py" --label "$LABEL" --grid "$GRID" --nthreads 16
 python -u "${CINEI_REPO}/05_icon_mapping/src/validate_oem_inputs.py" \

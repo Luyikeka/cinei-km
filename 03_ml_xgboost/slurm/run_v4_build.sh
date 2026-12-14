@@ -11,7 +11,7 @@
 set -euo pipefail
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
 cd "${CINEI_REPO}/03_ml_xgboost"
-conda activate ${CONDA_ROOT}/envs/cinei_v21
+conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
 export PYTHONPATH=src:${PYTHONPATH:-}
 echo "### stage 10: mask first, predict at 0.1"
 python src/v4/v4_10_predict.py

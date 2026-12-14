@@ -21,7 +21,7 @@ import numpy as np, pandas as pd, netCDF4 as nc
 SRC = CINEI_WORK + '/icon-sens/inputs/oem/VOCCO_NOXMEIC2021_DH_R03B05_2021.nc'
 EF = CINEI_WORK + '/caaba-mecca/speciation/s7_emission_factors.csv'
 SMAP = CINEI_WORK + '/caaba-mecca/speciation/species_map.csv'
-XML = CINEI_WORK + '/s8_icon/gen/mecca_tracers.xml'
+XML = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '06_iconart_interface', 'xml', 'mecca_tracers.xml')
 OUT = CINEI_WORK + '/s8_icon/run/inputs/S8_OEM_MEIC2021_CINEI_R03B05.nc'
 GNFR = list('ABCDEFGHIJKL')
 PROFILE = {'A': 'energy', 'B': 'industry', 'C': 'industry', 'E': 'industry', 'F': 'transportation',

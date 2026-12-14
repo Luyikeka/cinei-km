@@ -11,6 +11,6 @@
 set -euo pipefail
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
 cd ${CINEI_WORK}/cinei_v2.1/ddf_feature
-conda activate ${CONDA_ROOT}/envs/cinei_v21
+conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
 export PYTHONPATH="${CINEI_REPO}/01_gee_download/ddf_feature/src":${PYTHONPATH:-}
 python "${CINEI_REPO}/01_gee_download/ddf_feature/src/aggregate_ddf.py"

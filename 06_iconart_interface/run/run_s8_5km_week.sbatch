@@ -64,8 +64,8 @@ set -o pipefail
 ulimit -s unlimited
 ulimit -c 0
 
-BUILD=${CINEI_WORK}/icon-build-s8
-SRC=${CINEI_WORK}/s8_icon/icon-src-s8
+BUILD=${ICON_BUILD:-${CINEI_WORK}/icon-build-s8}
+SRC=${ICON_SRC:-${CINEI_WORK}/s8_icon/icon-src-s8}
 S8=${CINEI_WORK}/s8_icon
 REPO=${CINEI_WORK}/icon-sens
 GRIDDIR=${CINEI_WORK}/grids/china_lam_zonda/zonda_output_china_lam_cinei_r02b09/data/DOM01

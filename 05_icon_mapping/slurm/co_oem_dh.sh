@@ -21,6 +21,7 @@ REPO=${CINEI_WORK}/icon-sens
 DEV=${CINEI_WORK}/icon-sens-dev
 PY=${CINEI_PYTHON:-python}
 VD=${CINEI_WORK}/voc_data/products
+mkdir -p "$DEV"
 cd "$DEV" || exit 1
 mkdir -p "$DEV/voc/slurm/logs"
 $PY "${CINEI_REPO}/05_icon_mapping/src/build_co_oem.py" --nthreads 16 \

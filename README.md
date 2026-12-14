@@ -53,6 +53,12 @@ cp config/paths.env.example config/paths.env   # edit the paths
 source config/paths.env
 ```
 
+Batch scripts: set your Slurm account with `sbatch -A <account> ...` (the
+scripts carry the placeholder `CHANGE_ME`), and create the log directory named
+in the `#SBATCH --output` line of the script before submitting (for example
+`mkdir -p slurm/logs`); Slurm does not create it and the job fails without a
+message otherwise.
+
 Then follow the page of each stage in `docs/`. The scripts were developed on
 DKRZ Levante (Slurm, CDO, Intel build of ICON). They are copies of the scripts
 that produced the results, with site paths replaced by variables
