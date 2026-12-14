@@ -25,7 +25,7 @@ Node-hours: 0.32 in total (build 0.238, 6 h run 0.063, five pre-processing jobs 
 
 | # | Where | What failed | Fix |
 |---|---|---|---|
-| F1 | batch scripts of stages 1, 3, 5 | `conda activate ${CONDA_ROOT}/envs/cinei_v21` is hard-coded; the README creates an environment named `cinei-icon-workflow` | scripts activate `${CINEI_CONDA_ENV:-cinei-icon-workflow}`; variable added to `config/paths.env.example` |
+| F1 | batch scripts of stages 1, 3, 5 | `conda activate ${CONDA_ROOT}/envs/cinei_v21` is hard-coded; the README creates an environment of another name | scripts activate `${CINEI_CONDA_ENV:-cinei-km}`; variable added to `config/paths.env.example` |
 | F2 | README quick start | `sbatch` fails: account `CHANGE_ME`; the `--output` directory does not exist and Slurm does not create it | README: use `sbatch -A <account>` and create the log directory first |
 | F3 | `docs/05_icon_mapping.md` | the eight Python steps are listed without working directory and arguments; `make_oem_profiles_china.py` has required arguments; the gate files go to a relative path | new `05_icon_mapping/slurm/products.sh` with the original calls, run from `$CINEI_WORK/icon-sens`; docs updated |
 | F4 | `build_oem_profiles.py`, `build_voc_oem.py` | `static/emep_country_codes.yaml` is not in the repository | added as `05_icon_mapping/static/emep_country_codes.yaml`; docs say where to copy it |
@@ -48,8 +48,30 @@ Node-hours: 0.32 in total (build 0.238, 6 h run 0.063, five pre-processing jobs 
 - `run_s8_smoke_r03b05.sbatch` does not write the 11 extra diagnostic variables
   that the reference run has.
 - `config/paths.env.example` and `environment.yml` still use the name
-  `cinei-icon-workflow`; the repository is now `cinei-km`.
+  `cinei-icon-workflow`; the repository is now `cinei-km`. (Done in the second round.)
 - `mecca_tracers.xml` in the top directory is an empty tracer list (103 bytes).
 - The table headings of `cnemc_compare.py` say "day 2" for any window.
 - `heating_profile.py` and `geoscf_to_icon_bc.py` contain Levante paths of CDO
   and of the ERA5 pool.
+
+## Second round (same day)
+
+| Test | Result |
+|---|---|
+| T1 with a fresh environment from `environment.yml` (`work/envs/cinei-km`: python 3.11.18, numpy 2.4.6, pandas 3.1.2, xarray 2026.9.0, pyarrow 26.0.1, scikit-learn 1.9.1) | Environment created without errors, nothing missing; all steps ran and the acceptance tests passed. With the unpinned xgboost 3.4.2 the product is **not** reproduced: sector totals equal (they are anchored), but 7.7 % of the total NOx mass sits in other cells (by sector: A 12.3, B 13.2, C 6.5, F 4.8, K 14.8, G 26.9 %; cell correlation 0.994 for the total, 0.76 for shipping). `anchors.json` and `test6b_subcell.json` are identical. With xgboost pinned to 3.2.0 in the same environment (other packages still newer) every variable is bitwise identical again. Cause: `subsample = 0.8`, `colsample_bytree = 0.8` with a fixed seed; the sampling differs between xgboost versions. |
+| Mechanism route, steps 1 to 5, in a copy of the CAABA/MECCA 4.6.0 workspace | `stage.eqn`, `s8_icon.eqn`, `stage.spc`, `s8_changes.json`, `process_gas_s8.tbl`, `s8_tracer_params.txt`, `s8_species_props.csv` and `mecca_tracers.xml` (same checksum) identical to the originals and to the copies in the repository. The 12 KPP modules in `for_icon/` are identical to `s8_icon/gen/for_icon` in every code line; `messy_mecca_kpp_precision.f90` is byte-identical, the other 11 differ only in the KPP header (time, working directory) and, in `messy_mecca_kpp_global.f90`, in the xmecca information strings (time stamp, file listings and sums of the intermediate files, which contain the path, `KPP_HOME`). |
+
+Node-hours of the second round: 0.004 (two jobs on the interactive partition). Total 0.32.
+
+| # | Where | What failed | Fix |
+|---|---|---|---|
+| F12 | `environment.yml` | xgboost unpinned: a new environment gives another product | `xgboost=3.2.0`; versions of the original environment in a comment |
+| F13 | `mechanism/mech/mecca_s8_icon.ini`, README step 3 | the ini holds `${CINEI_WORK}`, which xmecca does not expand; linking it as the README says cannot work | new `run_xmecca_s8.sh` writes the ini with expanded paths and runs xmecca |
+| F14 | `create_icon_code_s8.sh` | reads the awk script from `s8_icon/scripts` and stops when `s8_icon/icon-src-s8` does not exist | awk script taken from the script directory; copy into an ICON tree only when `ICON_ART_HOME` is set |
+| F15 | `mechanism/README.md` | required directory layout and the files of step 1 that are not in the repository were not stated | README extended |
+| F16 | top directory, names | empty `mecca_tracers.xml` (read by nothing) removed; `cinei-icon-workflow` renamed to `cinei-km` everywhere | |
+
+Step 1 of the mechanism route needs files outside the repository
+(`caaba-mecca/scenarios.yaml`, `caaba-mecca/harness/common.py`,
+`caaba-mecca/speciation/tables/`, the `cinei` VOC table, the MEIC MIR table,
+the NMVOC product); steps 2 to 5 need only CAABA/MECCA 4.6.0 and `stage.spc`.

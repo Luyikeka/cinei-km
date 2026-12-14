@@ -21,7 +21,7 @@
 
 set -euo pipefail
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
-conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
+conda activate ${CINEI_CONDA_ENV:-cinei-km}
 cd ${CINEI_WORK}/cinei_v2.1/ddf_feature
 mkdir -p slurm/logs data/geoscf
 

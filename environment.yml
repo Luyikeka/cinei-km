@@ -1,5 +1,7 @@
 # Minimal environment, derived from the imports used in this repository.
-name: cinei-icon-workflow
+# The products were made with python 3.11.15, numpy 2.4.3, scipy 1.17.1, pandas 3.0.2,
+# xarray 2026.2.0, netcdf4 1.7.4, pyarrow 25.0.0, scikit-learn 1.8.0, xgboost 3.2.0, cdo 2.5.0.
+name: cinei-km
 channels:
   - conda-forge
   - nodefaults
@@ -15,7 +17,9 @@ dependencies:
   - openpyxl         # provincial account tables (xlsx)
   - pyyaml
   - scikit-learn
-  - xgboost
+  - xgboost=3.2.0    # pinned: the row and column sampling of the fit changes between xgboost
+                     # versions; 3.4.2 moves 8 % of the NOx mass between cells, 3.2.0 reproduces
+                     # NOX_xgboost_005deg_2020_v4.nc bit for bit
   - geopandas
   - rasterio
   - shapely

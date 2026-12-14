@@ -6,7 +6,7 @@
 set -euo pipefail
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
 cd "${CINEI_REPO}/03_ml_xgboost"
-conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
+conda activate ${CINEI_CONDA_ENV:-cinei-km}
 export PYTHONPATH=src:${PYTHONPATH:-}
 for k in sensitivity_meic_grid sensitivity_meic_accounts; do
   echo "=============== $k"

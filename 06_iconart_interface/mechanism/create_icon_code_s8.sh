@@ -27,9 +27,11 @@ function edit_files
 ## paths to MECCA and ICON-ART:
 # S8: workspace copies (CAABA 4.6.0 copy with the S8-ICON xmecca output; ICON source copy)
 MECCA_HOME=${CINEI_WORK}/s8_icon/caaba_4.6.0/mecca
-icon_home=${CINEI_WORK}/s8_icon/icon-src-s8/externals/art
+# S8: optional. Empty (default): stop after writing for_icon/ and the XML; pass for_icon/ to
+# ../apply_patches.sh as KPP_DIR. Set ICON_ART_HOME to copy into <ICON source>/externals/art as well.
+icon_home=${ICON_ART_HOME:-}
 S8MECH=${S8MECH:-${CINEI_WORK}/s8_icon/mech}   # S8: override for variants (mech/nobzj)
-S8SCRIPTS=${CINEI_WORK}/s8_icon/scripts
+S8SCRIPTS=$(cd "$(dirname "$0")" && pwd)
 
 # input files:
 awk_script=${S8SCRIPTS}/write_tracers_to_xml.awk
@@ -253,6 +255,7 @@ nf=$(ls for_icon/messy_mecca_kpp_*.f90 | wc -l)
 [ "$nf" -eq 12 ] && [ "$(ls for_icon | wc -l)" -eq 12 ] || { echo "ERROR: for_icon holds $(ls for_icon)"; exit 1; }
 if grep -il "^ *USE  *messy_main_" for_icon/*.f90; then echo "ERROR: MESSy module left"; exit 1; fi
 
+[ -n "$icon_home" ] || { echo "for_icon/ and $xml_file written; ICON_ART_HOME not set, nothing copied"; exit 0; }
 # S8: never write into the shared source tree
 case "$icon_home" in ${CINEI_WORK}/s8_icon/*) ;; *) echo "ERROR: icon_home outside s8_icon"; exit 1;; esac
 if [ ! -d ${icon_home}/externals/mecicon/kpp ]; then

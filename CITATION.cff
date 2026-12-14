@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this workflow, please cite it as below."
-title: "cinei-icon-workflow: from the CINEI emission inventory to ICON-ART at 5 km"
+title: "cinei-km: from the CINEI emission inventory to ICON-ART at 5 km"
 type: software
 authors:
   - family-names: Zhang

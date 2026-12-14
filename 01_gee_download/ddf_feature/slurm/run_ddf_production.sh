@@ -66,7 +66,7 @@ fi
 
 # stage 2: DDf  (cinei_v21, xarray + scipy)
 echo "--- stage 2: DDf"
-conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
+conda activate ${CINEI_CONDA_ENV:-cinei-km}
 export PYTHONPATH="${CINEI_REPO}/01_gee_download/ddf_feature/src":${PYTHONPATH:-}
 python "${CINEI_REPO}/01_gee_download/ddf_feature/src/ddf_gradient.py" --ym "$YM" --daily --min-days "$MIN_DAYS" --stats
 

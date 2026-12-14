@@ -1,4 +1,4 @@
-# cinei-icon-workflow
+# cinei-km
 
 From the CINEI emission inventory to ICON-ART at 5 km: the code of the main
 pipeline, collected from the working directories into one repository.
@@ -48,7 +48,7 @@ stays together in `03_ml_xgboost/`; the folders `02_statistics/` and
 
 ```bash
 conda env create -f environment.yml
-conda activate cinei-icon-workflow
+conda activate cinei-km
 cp config/paths.env.example config/paths.env   # edit the paths
 source config/paths.env
 ```

@@ -34,7 +34,7 @@ set -euo pipefail
 module purge
 module load cdo/2.2.2-gcc-11.2.0
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
-conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}   # xarray+numpy only
+conda activate ${CINEI_CONDA_ENV:-cinei-km}   # xarray+numpy only
 
 ROOT=${CINEI_WORK}/cinei_v2.1/ddf_feature
 GRID=$ROOT/src/china025_grid.txt

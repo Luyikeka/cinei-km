@@ -16,7 +16,7 @@
 # $CINEI_WORK/cinei_v2.1/static/.
 set -euo pipefail
 source ${CONDA_ROOT}/etc/profile.d/conda.sh
-conda activate ${CINEI_CONDA_ENV:-cinei-icon-workflow}
+conda activate ${CINEI_CONDA_ENV:-cinei-km}
 SRC=${CINEI_REPO}/05_icon_mapping/src
 mkdir -p ${CINEI_WORK}/icon-sens/voc/gates ${CINEI_WORK}/icon-sens/inputs/oem
 cd ${CINEI_WORK}/icon-sens
