@@ -1,0 +1,26 @@
+# CEDS -> GNFR sector mapping for CINEI v2.1
+# CEDS has 8 sectors; GNFR has 12 categories (A-L).
+# Missing GNFRs (D, H, I, L) will produce zero-filled variables in OEM output.
+#
+# CEDS sector IDs (from CEDS README):
+#   0: Agriculture
+#   1: Energy
+#   2: Industrial
+#   3: Transportation
+#   4: Residential, Commercial, Other
+#   5: Solvents production and application
+#   6: Waste
+#   7: International Shipping
+
+ceds_to_gnfr:
+  0: K    # Agriculture -> Agricultural Livestock (for NH3; for NOx mostly zero)
+  1: A    # Energy -> Public Power
+  2: B    # Industrial -> Industry
+  3: F    # Transportation -> Road Transport
+  4: C    # RCO -> Other Stationary Combustion
+  5: E    # Solvents -> Solvents
+  6: J    # Waste -> Waste
+  7: G    # Shipping -> Shipping
+
+# GNFRs with no CEDS counterpart (zero-filled for v2.1):
+missing_gnfrs: [D, H, I, L]

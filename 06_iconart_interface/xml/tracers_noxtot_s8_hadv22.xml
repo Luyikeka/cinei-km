@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tracers SYSTEM "tracers.dtd">
+<!-- passive NOx control: source NOx as NO2 mass, same OEM categories and profiles as NO/NO2_full -->
+<tracers>
+  <chemtracer id="NOX_TOT">
+    <transport type="char">on</transport>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NOX_A,NOX_B,NOX_C,NOX_D,NOX_E,NOX_F,NOX_G,NOX_H,NOX_I,NOX_J,NOX_K,NOX_L,NOX_DH</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_NOX,GNFR_B_NOX,GNFR_C_NOX,GNFR_D_NOX,GNFR_E_NOX,GNFR_F_NOX,GNFR_G_NOX,GNFR_H_NOX,GNFR_I_NOX,GNFR_J_NOX,GNFR_K_NOX,GNFR_L_NOX,GNFR_DH_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+    <unit type="char">none</unit>
+    <init_mode type="int">0</init_mode>
+    <c_solve type="char">passive</c_solve>
+  </chemtracer>
+</tracers>

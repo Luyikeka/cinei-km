@@ -1,0 +1,755 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tracers SYSTEM "tracers_gp.dtd">
+
+<tracers checksum="392d79961de05c30fb4019a615d431ce">
+  <meccatracer id="LARO" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">92.1408E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 1 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LAROfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.15</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.262</vdmol1>
+    <vdmol2 type="real">2.262</vdmol2>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_LARO,S8_B_LARO,S8_C_LARO,S8_D_LARO,S8_E_LARO,S8_F_LARO,S8_G_LARO,S8_H_LARO,S8_I_LARO,S8_J_LARO,S8_K_LARO,S8_L_LARO</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="CH4" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">16.0429E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 2 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">CH4full</init_name>
+    <init_mode type="int">1</init_mode>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="LALK" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">58.1237E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 3 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LALKfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_LALK,S8_B_LALK,S8_C_LALK,S8_D_LALK,S8_E_LALK,S8_F_LALK,S8_G_LALK,S8_H_LALK,S8_I_LALK,S8_J_LALK,S8_K_LALK,S8_L_LALK</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="O3P" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">15.9994E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 4 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">O3Pfull</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="PAN" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">121.05E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 5 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">PANfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">2.8</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.592</vdmol1>
+    <vdmol2 type="real">2.592</vdmol2>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="N2O5" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">108.01E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 6 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">N2O5full</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">1e+14</heff>
+    <reac type="real">1</reac>
+    <vdmol1 type="real">2.449</vdmol1>
+    <vdmol2 type="real">2.449</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1.4e+06</win>
+    <wsub type="real">5e+05</wsub>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="HNO3" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">63.0129E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 7 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">HNO3full</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">1e+14</heff>
+    <reac type="real">1</reac>
+    <vdmol1 type="real">1.870</vdmol1>
+    <vdmol2 type="real">1.870</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1.4e+06</win>
+    <wsub type="real">5e+05</wsub>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="O1D" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">15.9994E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 8 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">O1Dfull</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="HONO" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">47.0135E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 9 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">HONOfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">5.05e+04</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.615</vdmol1>
+    <vdmol2 type="real">1.615</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1.4e+06</win>
+    <wsub type="real">5e+05</wsub>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="CH3OOH" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">48.0417E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 10 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">CH3OOHfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">300</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.633</vdmol1>
+    <vdmol2 type="real">1.633</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1e+05</win>
+    <wsub type="real">3e+04</wsub>
+  </meccatracer>
+  <meccatracer id="GLYOX" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">58.0367E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 11 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">GLYOXfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">4.2e+05</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.795</vdmol1>
+    <vdmol2 type="real">1.795</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1.4e+06</win>
+    <wsub type="real">5e+05</wsub>
+  </meccatracer>
+  <meccatracer id="H2O" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">18.0153E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 12 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">H2Ofull</init_name>
+    <init_mode type="int">1</init_mode>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="H2O2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">34.0147E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 13 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">H2O2full</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">7.45e+04</heff>
+    <reac type="real">1</reac>
+    <vdmol1 type="real">1.374</vdmol1>
+    <vdmol2 type="real">1.374</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1.4e+06</win>
+    <wsub type="real">5e+05</wsub>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="MGLYOX" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">72.0637E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 14 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">MGLYOXfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">3700</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.000</vdmol1>
+    <vdmol2 type="real">2.000</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1e+05</win>
+    <wsub type="real">3e+04</wsub>
+  </meccatracer>
+  <meccatracer id="BENZAL" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">106.124E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 15 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">BENZALfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">36</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.427</vdmol1>
+    <vdmol2 type="real">2.427</vdmol2>
+  </meccatracer>
+  <meccatracer id="CO" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">28.0104E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 16 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">COfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">CO_A,CO_B,CO_C,CO_D,CO_E,CO_F,CO_G,CO_H,CO_I,CO_J,CO_K,CO_L,CO_DH</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_CO,GNFR_B_CO,GNFR_C_CO,GNFR_D_CO,GNFR_E_CO,GNFR_F_CO,GNFR_G_CO,GNFR_H_CO,GNFR_I_CO,GNFR_J_CO,GNFR_K_CO,GNFR_L_CO,GNFR_DH_CO</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="LMVKMACR" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">70.0912E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 17 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LMVKMACRfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">23</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.972</vdmol1>
+    <vdmol2 type="real">1.972</vdmol2>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_LMVKMACR,S8_B_LMVKMACR,S8_C_LMVKMACR,S8_D_LMVKMACR,S8_E_LMVKMACR,S8_F_LMVKMACR,S8_G_LMVKMACR,S8_H_LMVKMACR,S8_I_LMVKMACR,S8_J_LMVKMACR,S8_K_LMVKMACR,S8_L_LMVKMACR</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="LALKO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">89.1145E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 18 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LALKO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="LUDC" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">84.0747E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 19 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LUDCfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">3.6e+05</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.160</vdmol1>
+    <vdmol2 type="real">2.160</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1.4e+06</win>
+    <wsub type="real">5e+05</wsub>
+  </meccatracer>
+  <meccatracer id="STYRENE" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">104.152E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 20 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">STYRENEfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.37</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.404</vdmol1>
+    <vdmol2 type="real">2.404</vdmol2>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_STYRENE,S8_B_STYRENE,S8_C_STYRENE,S8_D_STYRENE,S8_E_STYRENE,S8_F_STYRENE,S8_G_STYRENE,S8_H_STYRENE,S8_I_STYRENE,S8_J_STYRENE,S8_K_STYRENE,S8_L_STYRENE</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="LKET" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">72.1072E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 21 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LKETfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">20</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.001</vdmol1>
+    <vdmol2 type="real">2.001</vdmol2>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_LKET,S8_B_LKET,S8_C_LKET,S8_D_LKET,S8_E_LKET,S8_F_LKET,S8_G_LKET,S8_H_LKET,S8_I_LKET,S8_J_LKET,S8_K_LKET,S8_L_LKET</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="C5H8" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">68.1188E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 22 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">C5H8full</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.01</heff>
+    <reac type="real">0</reac>
+    <vdmol1 type="real">1.945</vdmol1>
+    <vdmol2 type="real">1.945</vdmol2>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_C5H8,S8_B_C5H8,S8_C_C5H8,S8_D_C5H8,S8_E_C5H8,S8_F_C5H8,S8_G_C5H8,S8_H_C5H8,S8_I_C5H8,S8_J_C5H8,S8_K_C5H8,S8_L_C5H8</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="LOLE" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">42.0808E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 23 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LOLEfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_LOLE,S8_B_LOLE,S8_C_LOLE,S8_D_LOLE,S8_E_LOLE,S8_F_LOLE,S8_G_LOLE,S8_H_LOLE,S8_I_LOLE,S8_J_LOLE,S8_K_LOLE,S8_L_LOLE</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="HCHO" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">30.0263E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 24 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">HCHOfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">3200</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.291</vdmol1>
+    <vdmol2 type="real">1.291</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1e+05</win>
+    <wsub type="real">3e+04</wsub>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_HCHO,S8_B_HCHO,S8_C_HCHO,S8_D_HCHO,S8_E_HCHO,S8_F_HCHO,S8_G_HCHO,S8_H_HCHO,S8_I_HCHO,S8_J_HCHO,S8_K_HCHO,S8_L_HCHO</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="STYRENO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">153.158E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 25 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">STYRENO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="LOLEO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">91.087E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 26 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LOLEO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="CH3O2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">47.0337E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 27 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">CH3O2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="ISOPO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">117.125E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 28 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">ISOPO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="LMVKO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">119.097E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 29 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LMVKO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="NO3" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">62.0049E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 30 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">NO3full</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">1.8</heff>
+    <reac type="real">1</reac>
+    <vdmol1 type="real">1.855</vdmol1>
+    <vdmol2 type="real">1.855</vdmol2>
+  </meccatracer>
+  <meccatracer id="LRONO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">119.121E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 31 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LRONO2full</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.0064</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.571</vdmol1>
+    <vdmol2 type="real">2.571</vdmol2>
+  </meccatracer>
+  <meccatracer id="LAROO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">173.146E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 32 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LAROO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="LKETO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">103.098E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 33 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LKETO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="LROOH" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">76.0956E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 34 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">LROOHfull</init_name>
+    <init_mode type="int">0</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">110</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">2.055</vdmol1>
+    <vdmol2 type="real">2.055</vdmol2>
+    <iwash type="int">1</iwash>
+    <win type="real">1e+05</win>
+    <wsub type="real">3e+04</wsub>
+  </meccatracer>
+  <meccatracer id="CH3CO3" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">75.0441E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 35 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">CH3CO3full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="NO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">46.0055E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 36 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">NO2full</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.01</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.598</vdmol1>
+    <vdmol2 type="real">1.598</vdmol2>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NO2_A,NO2_B,NO2_C,NO2_D,NO2_E,NO2_F,NO2_G,NO2_H,NO2_I,NO2_J,NO2_K,NO2_L,NO2_DH</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_NOX,GNFR_B_NOX,GNFR_C_NOX,GNFR_D_NOX,GNFR_E_NOX,GNFR_F_NOX,GNFR_G_NOX,GNFR_H_NOX,GNFR_I_NOX,GNFR_J_NOX,GNFR_K_NOX,GNFR_L_NOX,GNFR_DH_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="OH" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">17.0074E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 37 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">OHfull</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="O3" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">47.9982E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 38 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">O3full</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.01</heff>
+    <reac type="real">1</reac>
+    <vdmol1 type="real">1.632</vdmol1>
+    <vdmol2 type="real">1.632</vdmol2>
+    <latbc type="char">file</latbc>
+  </meccatracer>
+  <meccatracer id="HO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">33.0068E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 39 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">HO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="NO" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">30.0061E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 40 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">NOfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">0.002</heff>
+    <reac type="real">0</reac>
+    <vdmol1 type="real">1.291</vdmol1>
+    <vdmol2 type="real">1.291</vdmol2>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">NO_A,NO_B,NO_C,NO_D,NO_E,NO_F,NO_G,NO_H,NO_I,NO_J,NO_K,NO_L,NO_DH</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI,GNFR_DH_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_NOX,GNFR_B_NOX,GNFR_C_NOX,GNFR_D_NOX,GNFR_E_NOX,GNFR_F_NOX,GNFR_G_NOX,GNFR_H_NOX,GNFR_I_NOX,GNFR_J_NOX,GNFR_K_NOX,GNFR_L_NOX,GNFR_DH_NOX</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="CH3CHO" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">44.0533E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 41 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">CH3CHOfull</init_name>
+    <init_mode type="int">1</init_mode>
+    <idep type="int">1</idep>
+    <heff type="real">13</heff>
+    <reac type="real">0.1</reac>
+    <vdmol1 type="real">1.564</vdmol1>
+    <vdmol2 type="real">1.564</vdmol2>
+    <latbc type="char">file</latbc>
+    <oem_type type="char">emis</oem_type>
+    <oem_cat type="char">S8_A_CH3CHO,S8_B_CH3CHO,S8_C_CH3CHO,S8_D_CH3CHO,S8_E_CH3CHO,S8_F_CH3CHO,S8_G_CH3CHO,S8_H_CH3CHO,S8_I_CH3CHO,S8_J_CH3CHO,S8_K_CH3CHO,S8_L_CH3CHO</oem_cat>
+    <oem_vp type="char">GNFR_A_CINEI,GNFR_B_CINEI,GNFR_C_CINEI,GNFR_D_CINEI,GNFR_E_CINEI,GNFR_F_CINEI,GNFR_G_CINEI,GNFR_H_CINEI,GNFR_I_CINEI,GNFR_J_CINEI,GNFR_K_CINEI,GNFR_L_CINEI</oem_vp>
+    <oem_tp type="char">GNFR_A_VOC,GNFR_B_VOC,GNFR_C_VOC,GNFR_D_VOC,GNFR_E_VOC,GNFR_F_VOC,GNFR_G_VOC,GNFR_H_VOC,GNFR_I_VOC,GNFR_J_VOC,GNFR_K_VOC,GNFR_L_VOC</oem_tp>
+    <oem_tscale type="int">1</oem_tscale>
+  </meccatracer>
+  <meccatracer id="O2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">31.9988E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 42 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">O2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="N2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">28.0134E-3</mol_weight>
+    <transport type="char">OFF</transport>
+    <number type="int"> 43 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">0</iconv>
+    <iturb type="int">0</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">N2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+  <meccatracer id="CO2" full="TRUE" chemtr="FALSE">
+    <tag001 type="char">full</tag001>
+    <mol_weight type="real">44.0098E-3</mol_weight>
+    <transport type="char">on</transport>
+    <number type="int"> 44 </number>
+    <unit type="char">mol mol-1</unit>
+    <iconv type="int">1</iconv>
+    <iturb type="int">1</iturb>
+    <c_solve type="char">mecca</c_solve>
+    <init_name type="char">CO2full</init_name>
+    <init_mode type="int">0</init_mode>
+  </meccatracer>
+</tracers>

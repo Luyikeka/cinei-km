@@ -1,0 +1,42 @@
+# data and model output never belong in this repository
+*.nc
+*.nc4
+*.grb
+*.grib
+*.grib2
+*.tif
+*.tiff
+*.npy
+*.npz
+*.parquet
+*.h5
+*.hdf5
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.xlsx
+*.pkl
+*.joblib
+*.tar
+*.tar.gz
+*.zip
+# figures (add the pipeline figure explicitly with git add -f)
+*.png
+*.pdf
+*.jpg
+# run-time clutter
+logs/
+__pycache__/
+*.pyc
+*.o
+*.mod
+*.rej
+*.orig
+.ipynb_checkpoints/
+# local tools and site configuration
+.tools/
+config/paths.env
+# internal reports (site paths, licence notes); not for publication
+INVENTORY.md
+REPORT_REPO.md

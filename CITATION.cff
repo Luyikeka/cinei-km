@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite it as below."
+title: "cinei-icon-workflow: from the CINEI emission inventory to ICON-ART at 5 km"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Yijuan
+    email: yijuancham@gmail.com
+version: 0.1.0
+license: BSD-3-Clause
+references:
+  - type: dataset
+    title: "CINEI v1.1 emission inventory"
+    doi: 10.5281/zenodo.15000795

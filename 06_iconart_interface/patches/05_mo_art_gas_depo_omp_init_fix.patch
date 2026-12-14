@@ -1,0 +1,19 @@
+--- a/externals/art/chemistry/mo_art_gas_depo.f90
++++ b/externals/art/chemistry/mo_art_gas_depo.f90
+@@ -122,9 +122,14 @@
+     &  jc,i,n_tiles            !< Loop index
+ 
+   
+-  CALL init(vdep, lacc=.FALSE.)
++  ! S8 patch: plain assignment instead of mo_fortran_tools init(), whose orphaned
++  ! !$omp do is not allowed here: this routine is called inside the !$omp parallel
++  ! do over blocks in art_sedi_interface, and with more than one thread only part
++  ! of vdep was zeroed, so vdep(jc) = vdep(jc) + ... accumulated stale values
++  ! (calc_luse_depo below already does the same for luse).
++  vdep(:) = 0._wp
+   
+-  CALL init(luse_dep, lacc=.FALSE.)
++  luse_dep(:) = 0._wp
+ 
+   l_so2   = .FALSE.
+   l_o3    = .FALSE.

@@ -1,0 +1,109 @@
+--- a/externals/art/externals/mecicon/mo_mecicon.f90
++++ b/externals/art/externals/mecicon/mo_mecicon.f90
+@@ -35,15 +35,30 @@
+   USE mo_art_mecicon_data,              ONLY: t_art_mecicon
+   USE messy_mecca_kpp_parameters
+   USE messy_cmn_photol_mem
++  ! S8 patch: KPP return-code check
++  USE mo_exception,                     ONLY: message, message_text, finish
++  USE mo_mpi,                           ONLY: p_sum, p_comm_work
+ 
+   
+ 
+   IMPLICIT NONE 
+ 
+   PUBLIC :: mecicon_call
++  PUBLIC :: mecicon_kpp_report   ! S8 patch
+ 
+   PRIVATE
+ 
++  ! S8 patch: KPP integrator status bookkeeping. mecca_physc stored ierr but never
++  ! tested it. A cell whose integration fails (ierr < 0) or returns NaN keeps its
++  ! input state for this step; failures are counted per rank and summed over all
++  ! ranks once per chemistry step in mecicon_kpp_report, which stops the run when
++  ! the cumulative failure fraction exceeds kpp_fail_frac_stop.
++  INTEGER  :: n_kpp_fail_step = 0, n_kpp_call_step = 0, n_kpp_printed = 0, n_kpp_report = 0
++  REAL(wp) :: n_kpp_fail_total = 0._wp, n_kpp_call_total = 0._wp
++  INTEGER,  PARAMETER :: n_kpp_print_max    = 20       ! per rank
++  INTEGER,  PARAMETER :: n_kpp_summary_every = 20      ! chemistry steps between summaries
++  REAL(wp), PARAMETER :: kpp_fail_frac_stop = 1.e-4_wp ! stop above this cumulative fraction
++
+ CONTAINS
+ 
+ 
+@@ -247,6 +262,7 @@
+ 
+   INTEGER, DIMENSION(20) :: istatus_u
+   INTEGER                :: ierr_u
++  REAL(DP)               :: c_in(NSPEC)   ! S8 patch: input state, restored on failure
+ 
+   art_mecicon => p_art_data(jg)%chem%mecicon
+     
+@@ -293,6 +309,8 @@
+ 
+     CALL UPDATE_RCONST
+ 
++    c_in(:) = c(:)   ! S8 patch
++
+     ! integrate from t=0 to t=dt
+     CALL integrate(TIN = 0._dp, &
+       & TOUT = art_mecicon%kpp_control%time_step, &
+@@ -303,6 +321,19 @@
+     ! Return Diagnostic Information
+ 
+     art_mecicon%kpp_control%ierr = ierr_u
++
++    ! S8 patch: check the integrator status (ierr_u = 1 is success) and the result
++    n_kpp_call_step = n_kpp_call_step + 1
++    IF (ierr_u < 0 .OR. ANY(c(:) /= c(:))) THEN
++      n_kpp_fail_step = n_kpp_fail_step + 1
++      IF (n_kpp_printed < n_kpp_print_max) THEN
++        n_kpp_printed = n_kpp_printed + 1
++        WRITE(message_text,'(a,i4,a,3i6,a,f7.2,a,es10.3,a,l2)') 'S8 KPP failure: ierr=', ierr_u, &
++          &  ' jc,jk,jb=', jc, jk, jb, ' T=', temp, ' p=', press, ' NaN=', ANY(c(:) /= c(:))
++        CALL message('mo_mecicon:mecca_physc', message_text, all_print=.TRUE.)
++      END IF
++      c(:) = c_in(:)
++    END IF
+     art_mecicon%kpp_control%xNacc = istatus_u(4)
+     art_mecicon%kpp_control%xNrej = istatus_u(5)
+ 
+@@ -327,5 +358,38 @@
+ 
+ !***************************************************************************
+ 
++SUBROUTINE mecicon_kpp_report()
++!<
++! S8 patch: sum the KPP failures of this chemistry step over all ranks, print a
++! line when there are any (and every n_kpp_summary_every steps), and stop when
++! the cumulative failure fraction exceeds kpp_fail_frac_stop.
++!>
++  REAL(wp) :: nf, nc
++
++  nf = p_sum(REAL(n_kpp_fail_step,wp), p_comm_work)
++  nc = p_sum(REAL(n_kpp_call_step,wp), p_comm_work)
++  n_kpp_fail_total = n_kpp_fail_total + nf
++  n_kpp_call_total = n_kpp_call_total + nc
++  n_kpp_report     = n_kpp_report + 1
++
++  IF (nf > 0._wp .OR. MOD(n_kpp_report, n_kpp_summary_every) == 1) THEN
++    WRITE(message_text,'(a,i6,a,f12.0,a,f14.0,a,f12.0,a,f16.0)') 'S8 KPP status, chem step ', n_kpp_report, &
++      &  ': failures ', nf, ' of ', nc, '; cumulative ', n_kpp_fail_total, ' of ', n_kpp_call_total
++    CALL message('mo_mecicon:mecicon_kpp_report', message_text)
++  END IF
++
++  IF (n_kpp_fail_total > kpp_fail_frac_stop * n_kpp_call_total .AND. n_kpp_fail_total >= 100._wp) THEN
++    WRITE(message_text,'(a,f12.0,a,f16.0,a,es9.2)') 'S8: too many KPP failures: ', n_kpp_fail_total, &
++      &  ' of ', n_kpp_call_total, ' > fraction ', kpp_fail_frac_stop
++    CALL finish('mo_mecicon:mecicon_kpp_report', message_text)
++  END IF
++
++  n_kpp_fail_step = 0
++  n_kpp_call_step = 0
++
++END SUBROUTINE mecicon_kpp_report
++
++!***************************************************************************
++
+ 
+ END MODULE mo_mecicon

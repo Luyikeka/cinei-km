@@ -1,0 +1,12 @@
+# CDO target grid: regular lon/lat 0.25 deg over China + margin.
+# Superset of the 124 plants and all of mainland China, with a few degrees of
+# margin so the later bilinear resample to 0.05 has valid neighbors at the
+# China edge. Winds are remapped onto this grid; the DDf gradient step resamples
+# from here to the CINEI 0.05 grid (70..150, 10..60).
+gridtype = lonlat
+xsize    = 281
+ysize    = 161
+xfirst   = 70.0
+xinc     = 0.25
+yfirst   = 15.0
+yinc     = 0.25

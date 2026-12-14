@@ -1,0 +1,71 @@
+--- a/externals/art/emissions/mo_art_oem_init.f90
++++ b/externals/art/emissions/mo_art_oem_init.f90
+@@ -680,8 +680,8 @@
+   !---------------------------------------------------------------------
+   ! Local variables
+ 
+-  REAL(KIND=wp), DIMENSION(:,:), ALLOCATABLE :: &
+-    & gridded_emissions_tot       ! Annual mean "2D" emissions fields (ncells, ntracers)
++  REAL(KIND=wp), DIMENSION(:), ALLOCATABLE :: &
++    & emis_buf                    ! S8 patch 10: one category on the whole domain (ncells)
+ 
+   INTEGER, DIMENSION(:), ALLOCATABLE :: &
+     & country_ids_tot             ! EMEP country code on the whole domain (ncells)
+@@ -763,7 +763,10 @@
+ ! Section 2.2: Allocate variables
+ !------------------------------------------------------------------------------
+ 
+-  ALLOCATE(gridded_emissions_tot(ge_ncategory,n_glb_cells)); gridded_emissions_tot = 0.0_wp
++  ! S8 patch 10: read one category at a time into a global 1-D buffer and copy it to the local
++  ! cells at once, instead of holding all categories for the whole domain on every rank
++  ! (161 categories x 1,008,236 cells = 1.3 GB per rank at R02B09). Same values, same order.
++  ALLOCATE(emis_buf(n_glb_cells)); emis_buf = 0.0_wp
+   ALLOCATE(country_ids_tot(n_glb_cells)); country_ids_tot = 0
+   ALLOCATE(oem_config%gridded_emissions_idx(ge_ncategory)); oem_config%gridded_emissions_idx = ''
+   ALLOCATE(oem_data%country_ids(art_atmo%nproma,art_atmo%nblks)); oem_data%country_ids = 0
+@@ -787,12 +790,22 @@
+       RETURN
+     ENDIF
+     ierror = nf90_get_var(ncid, varid, &
+-      &         gridded_emissions_tot(i,:), start = (/1/), count=(/n_glb_cells/))
++      &         emis_buf, start = (/1/), count=(/n_glb_cells/))
+     IF (ierror /= nf90_noerr) THEN
+       yerrmsg = TRIM(nf90_strerror(ierror))
+       RETURN
+     ENDIF
++    ! S8 patch 10: distribute this category (was Section 3, loop over nc)
++    DO jb = art_atmo%i_startblk, art_atmo%i_endblk
++      CALL art_get_indices_c(jg, jb, is, ie)
++      DO jc = is, ie
++        locidx = idx_1d(jc,jb)
++        glbidx = p_patch(jg)%cells%decomp_info%glb_index(locidx)
++        oem_data%gridded_emissions(jc,jb,i) = emis_buf(glbidx)
++      ENDDO
++    ENDDO
+   ENDDO
++  DEALLOCATE(emis_buf)
+ 
+   ! Read the country_ids
+   ierror = nf90_inq_varid(ncid, "country_ids", varid)
+@@ -820,20 +833,7 @@
+   i_startblk = art_atmo%i_startblk
+   i_endblk = art_atmo%i_endblk
+ 
+-  ! distribute emission values
+-  DO nc = 1, ge_ncategory
+-    DO jb = i_startblk, i_endblk
+-      ! read indices within this block:
+-      CALL art_get_indices_c(jg, jb, is, ie)
+-      DO jc = is, ie
+-        ! get local index from jc and jb:
+-        locidx = idx_1d(jc,jb)
+-        ! get global index from local index:
+-        glbidx = p_patch(jg)%cells%decomp_info%glb_index(locidx)
+-        oem_data%gridded_emissions(jc,jb,nc) = gridded_emissions_tot(nc,glbidx)
+-      ENDDO
+-    ENDDO
+-  ENDDO
++  ! emission values: distributed per category while reading (S8 patch 10, Section 2.3)
+ 
+   ! distribute coundry indices
+   DO jb = i_startblk, i_endblk

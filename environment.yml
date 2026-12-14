@@ -1,0 +1,29 @@
+# Minimal environment, derived from the imports used in this repository.
+name: cinei-icon-workflow
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - xarray
+  - netcdf4
+  - cftime
+  - pyarrow          # parquet feature table
+  - openpyxl         # provincial account tables (xlsx)
+  - pyyaml
+  - scikit-learn
+  - xgboost
+  - geopandas
+  - rasterio
+  - shapely
+  - fiona
+  - pyshp
+  - matplotlib
+  - cartopy
+  - earthengine-api  # 01_gee_download only
+  - pypinyin         # 07_evaluation/cnemc_prep only
+  - cdo              # command-line tool, called by the remapping scripts
+  - nco

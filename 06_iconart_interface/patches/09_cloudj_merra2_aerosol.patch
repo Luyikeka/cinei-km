@@ -1,0 +1,243 @@
+--- a/externals/art/chemistry/mo_art_photolysis.f90
++++ b/externals/art/chemistry/mo_art_photolysis.f90
+@@ -53,6 +53,9 @@
+   USE mo_time_config,             ONLY: time_config                                ! S8 patch 08
+   USE mtime,                      ONLY: datetimeToString, MAX_DATETIME_STR_LEN     ! S8 patch 08
+   USE FJX_CMN_MOD,                ONLY: UMAER, QAA, SAA, RAA, DAA                  ! S8 patch 08
++  USE netcdf,                     ONLY: NF90_NOWRITE, NF90_GLOBAL, nf90_open, nf90_close, nf90_inq_dimid, &
++                                    &   nf90_inquire_dimension, nf90_inq_varid, nf90_get_var, nf90_get_att   ! S8 patch 09
++  USE mo_netcdf_errhandler,       ONLY: nf                                         ! S8 patch 09
+ #ifdef __ART_GPL
+   USE messy_mecca_kpp_parameters, ONLY: ind_O3
+ #endif
+@@ -87,6 +90,15 @@
+   INTEGER, PARAMETER :: ndx_tegen(naer_tegen) = (/ -10, -3, -7, 6, -1 /)
+   LOGICAL, PARAMETER :: lanthro_tegen(naer_tegen) = (/ .TRUE., .FALSE., .FALSE., .TRUE., .TRUE. /)
+   LOGICAL, SAVE :: laero_checked(max_dom) = .FALSE.
++
++  ! S8 patch 09: species AOD550 per local cell and file time (MERRA-2 on the model grid)
++  TYPE t_m2aer
++    LOGICAL :: linit = .FALSE.
++    INTEGER :: nt = 0, ref_ymd = 0
++    REAL(wp), ALLOCATABLE :: th(:)              !< hours since ref_date 00 UTC
++    REAL(wp), ALLOCATABLE :: col(:,:,:,:)       !< (nproma,nblks,nt,naer_tegen), order org, ss, dust, bc, so4
++  END TYPE t_m2aer
++  TYPE(t_m2aer), SAVE :: m2aer(max_dom)
+          
+ CONTAINS
+ 
+@@ -186,6 +198,11 @@
+       WRITE(message_text, '(a,f8.3,a,i0)') 'S8 patch 08: Tegen aerosol in Cloud-J, factor on organics/BC/sulfate ', &
+         &  art_config(jg)%art_cloudj_aero_scale, ', diagnostic cell ', art_config(jg)%iart_cloudj_aero_diag_cell
+       CALL message('mo_art_photolysis', message_text)
++      IF (LEN_TRIM(art_config(jg)%cart_cloudj_aero_file) > 0) THEN                ! S8 patch 09
++        IF (ABS(art_config(jg)%art_cloudj_aero_scale - 1._wp) > 1.e-12_wp) CALL finish('mo_art_photolysis:art_photolysis', &
++          &  'S8 patch 09: no scale factor with cart_cloudj_aero_file (art_cloudj_aero_scale must be 1)')
++        CALL art_m2aer_init(jg, TRIM(art_config(jg)%cart_cloudj_aero_file))
++      ENDIF
+     ENDIF
+     ALLOCATE(tau_aer(nproma, art_atmo%nlev, naer_tegen))
+   ENDIF
+@@ -621,14 +638,50 @@
+ !! ICON's own nwp_aerosol_tegen (same time interpolation, vertical distribution and PBL factor as
+ !! ICON's radiation). The prm_diag aerosol fields are not modified (local copies). Organics, black
+ !! carbon and sulfate are multiplied by art_cloudj_aero_scale; ICON's radiation keeps the unscaled values.
++!! S8 patch 09: with cart_cloudj_aero_file set, the species columns come from that file (MERRA-2 AOD550,
++!! linear in time) instead of the climatology; the same vertical shape is used and each species is then
++!! renormalised so that its layers sum to the file column (no scale factor in this mode).
+ SUBROUTINE cloudj_aero_block(jg, jb, is, ie, nlev, tau)
+   INTEGER,  INTENT(in)  :: jg, jb, is, ie, nlev
+   REAL(wp), INTENT(out) :: tau(:,:,:)            !< (nproma,nlev,naer_tegen)
+   REAL(wp) :: aer(nproma,5), cl_ss(nproma), cl_or(nproma), cl_bc(nproma), cl_su(nproma), cl_du(nproma), lat(nproma)
+-  REAL(wp) :: tw
+-  INTEGER  :: imo1, imo2, jc, m
+-
+-  CALL get_time_intp_weights(time_config%tc_current_date, imo1, imo2, tw)
++  REAL(wp) :: mo1(nproma,5), mo2(nproma,5)      ! Tegen argument order: ss, org, bc, so4, dust
++  REAL(wp) :: colm(nproma,naer_tegen)           ! patch-09 file columns in tau order: org, ss, dust, bc, so4
++  REAL(wp) :: tw, th_now, wt, csum
++  INTEGER  :: imo1, imo2, jc, m, it
++
++  IF (m2aer(jg)%linit) THEN                                                ! S8 patch 09
++    th_now = m2aer_hours(jg)
++    it = 0
++    DO m = 1, m2aer(jg)%nt-1
++      IF (th_now >= m2aer(jg)%th(m) .AND. th_now <= m2aer(jg)%th(m+1)) THEN
++        it = m
++        EXIT
++      ENDIF
++    ENDDO
++    IF (it == 0) THEN
++      WRITE(message_text, '(a,f10.3,a,2f10.3)') 'S8 patch 09: model time ', th_now, ' h outside the aerosol file ', &
++        &  m2aer(jg)%th(1), m2aer(jg)%th(m2aer(jg)%nt)
++      CALL finish('mo_art_photolysis:cloudj_aero_block', message_text)
++    ENDIF
++    wt = (th_now - m2aer(jg)%th(it)) / (m2aer(jg)%th(it+1) - m2aer(jg)%th(it))
++    colm = 0._wp
++    DO m = 1, naer_tegen
++      DO jc = is, ie
++        colm(jc,m) = (1._wp-wt)*m2aer(jg)%col(jc,jb,it,m) + wt*m2aer(jg)%col(jc,jb,it+1,m)
++      ENDDO
++    ENDDO
++    mo1(:,1) = colm(:,2); mo1(:,2) = colm(:,1); mo1(:,3) = colm(:,4); mo1(:,4) = colm(:,5); mo1(:,5) = colm(:,3)
++    mo2 = mo1
++    tw  = 0._wp
++  ELSE
++    CALL get_time_intp_weights(time_config%tc_current_date, imo1, imo2, tw)
++    mo1(:,1) = ext_data(jg)%atm_td%aer_ss(:,jb,imo1);   mo2(:,1) = ext_data(jg)%atm_td%aer_ss(:,jb,imo2)
++    mo1(:,2) = ext_data(jg)%atm_td%aer_org(:,jb,imo1);  mo2(:,2) = ext_data(jg)%atm_td%aer_org(:,jb,imo2)
++    mo1(:,3) = ext_data(jg)%atm_td%aer_bc(:,jb,imo1);   mo2(:,3) = ext_data(jg)%atm_td%aer_bc(:,jb,imo2)
++    mo1(:,4) = ext_data(jg)%atm_td%aer_so4(:,jb,imo1);  mo2(:,4) = ext_data(jg)%atm_td%aer_so4(:,jb,imo2)
++    mo1(:,5) = ext_data(jg)%atm_td%aer_dust(:,jb,imo1); mo2(:,5) = ext_data(jg)%atm_td%aer_dust(:,jb,imo2)
++  ENDIF
+   aer(:,:) = prm_diag(jg)%aerosol(:,:,jb)
+   cl_ss = 0._wp; cl_or = 0._wp; cl_bc = 0._wp; cl_su = 0._wp; cl_du = 0._wp
+   lat   = 0._wp
+@@ -639,18 +692,94 @@
+   CALL nwp_aerosol_tegen(is, ie, nlev, nlev+1, prm_diag(jg)%k850(:,jb),                              &
+     &  p_nh_state(jg)%diag%temp(:,:,jb), p_nh_state(jg)%diag%pres(:,:,jb),                           &
+     &  p_nh_state(jg)%diag%pres_ifc(:,:,jb), prm_diag(jg)%tot_cld(:,:,jb,iqv),                       &
+-    &  ext_data(jg)%atm_td%aer_ss(:,jb,imo1),  ext_data(jg)%atm_td%aer_org(:,jb,imo1),               &
+-    &  ext_data(jg)%atm_td%aer_bc(:,jb,imo1),  ext_data(jg)%atm_td%aer_so4(:,jb,imo1),               &
+-    &  ext_data(jg)%atm_td%aer_dust(:,jb,imo1), ext_data(jg)%atm_td%aer_ss(:,jb,imo2),               &
+-    &  ext_data(jg)%atm_td%aer_org(:,jb,imo2), ext_data(jg)%atm_td%aer_bc(:,jb,imo2),                &
+-    &  ext_data(jg)%atm_td%aer_so4(:,jb,imo2), ext_data(jg)%atm_td%aer_dust(:,jb,imo2),              &
++    &  mo1(:,1), mo1(:,2), mo1(:,3), mo1(:,4), mo1(:,5),                                           &
++    &  mo2(:,1), mo2(:,2), mo2(:,3), mo2(:,4), mo2(:,5),                                           &
+     &  prm_diag(jg)%pref_aerdis(:,jb), lat, p_nh_state(jg)%diag%dpres_mc(:,:,jb), tw,               &
+     &  aer, cl_ss, cl_or, cl_bc, cl_su, cl_du,                                                     &
+     &  tau(:,:,1), tau(:,:,2), tau(:,:,3), tau(:,:,4), tau(:,:,5), lacc=.FALSE.)
++  IF (m2aer(jg)%linit) THEN                                                ! S8 patch 09: column = file column
++    DO m = 1, naer_tegen
++      DO jc = is, ie
++        csum = SUM(tau(jc,1:nlev,m))
++        IF (csum > 0._wp) tau(jc,1:nlev,m) = tau(jc,1:nlev,m) * colm(jc,m) / csum
++      ENDDO
++    ENDDO
++  ELSE
++    DO m = 1, naer_tegen
++      IF (lanthro_tegen(m)) tau(:,:,m) = tau(:,:,m) * art_config(jg)%art_cloudj_aero_scale
++    ENDDO
++  ENDIF
++END SUBROUTINE cloudj_aero_block
++
++!---------------------------------------------------------------------------------------------
++!> S8 patch 09: read the species AOD550 file (dims cell, time; variables OC/SS/DU/BC/SU EXTTAU;
++!! time in hours since the global attribute ref_date) once and keep the local cells.
++SUBROUTINE art_m2aer_init(jg, fname)
++  INTEGER,          INTENT(in) :: jg
++  CHARACTER(LEN=*), INTENT(in) :: fname
++  CHARACTER(LEN=*), PARAMETER  :: routine = 'mo_art_photolysis:art_m2aer_init'
++  CHARACTER(LEN=8), PARAMETER  :: vn(naer_tegen) = (/ 'OCEXTTAU', 'SSEXTTAU', 'DUEXTTAU', 'BCEXTTAU', 'SUEXTTAU' /)
++  REAL(wp), ALLOCATABLE :: tmp(:,:)
++  INTEGER :: ncid, dimid, varid, ncg, nt, m, idx, jb, jc
++
++  CALL nf(nf90_open(TRIM(fname), NF90_NOWRITE, ncid), routine)
++  CALL nf(nf90_inq_dimid(ncid, 'cell', dimid), routine)
++  CALL nf(nf90_inquire_dimension(ncid, dimid, len=ncg), routine)
++  CALL nf(nf90_inq_dimid(ncid, 'time', dimid), routine)
++  CALL nf(nf90_inquire_dimension(ncid, dimid, len=nt), routine)
++  IF (ncg /= p_patch(jg)%n_patch_cells_g) CALL finish(routine, 'S8 patch 09: cell count of the aerosol file /= grid')
++  m2aer(jg)%nt = nt
++  ALLOCATE(m2aer(jg)%th(nt), tmp(ncg,nt), m2aer(jg)%col(nproma, p_patch(jg)%nblks_c, nt, naer_tegen))
++  CALL nf(nf90_inq_varid(ncid, 'time', varid), routine)
++  CALL nf(nf90_get_var(ncid, varid, m2aer(jg)%th), routine)
++  CALL nf(nf90_get_att(ncid, NF90_GLOBAL, 'ref_date', m2aer(jg)%ref_ymd), routine)
++  m2aer(jg)%col = 0._wp
+   DO m = 1, naer_tegen
+-    IF (lanthro_tegen(m)) tau(:,:,m) = tau(:,:,m) * art_config(jg)%art_cloudj_aero_scale
++    CALL nf(nf90_inq_varid(ncid, vn(m), varid), routine)
++    CALL nf(nf90_get_var(ncid, varid, tmp), routine)
++    DO idx = 1, p_patch(jg)%n_patch_cells
++      jb = (idx-1)/nproma + 1
++      jc = idx - (jb-1)*nproma
++      m2aer(jg)%col(jc,jb,:,m) = MAX(tmp(p_patch(jg)%cells%decomp_info%glb_index(idx),:), 0._wp)
++    ENDDO
+   ENDDO
+-END SUBROUTINE cloudj_aero_block
++  CALL nf(nf90_close(ncid), routine)
++  DEALLOCATE(tmp)
++  m2aer(jg)%linit = .TRUE.
++  WRITE(message_text, '(a,a,a,i0,a,i8,2f9.2)') 'S8 patch 09: species AOD550 from ', TRIM(fname), ', ', nt, &
++    &  ' times, ref_date, first/last hour ', m2aer(jg)%ref_ymd, m2aer(jg)%th(1), m2aer(jg)%th(nt)
++  CALL message('mo_art_photolysis', message_text)
++END SUBROUTINE art_m2aer_init
++
++!> S8 patch 09: model time in hours since ref_date 00 UTC of the aerosol file
++FUNCTION m2aer_hours(jg) RESULT(h)
++  INTEGER, INTENT(in) :: jg
++  REAL(wp) :: h
++  INTEGER  :: yr, mo, dy, cy, cm, cd, ch, cmi, cs
++  yr = m2aer(jg)%ref_ymd / 10000
++  mo = MOD(m2aer(jg)%ref_ymd / 100, 100)
++  dy = MOD(m2aer(jg)%ref_ymd, 100)
++  cy  = INT(time_config%tc_current_date%date%year)       ! mtime kinds -> default INTEGER
++  cm  = INT(time_config%tc_current_date%date%month)
++  cd  = INT(time_config%tc_current_date%date%day)
++  ch  = INT(time_config%tc_current_date%time%hour)
++  cmi = INT(time_config%tc_current_date%time%minute)
++  cs  = INT(time_config%tc_current_date%time%second)
++  h = 24._wp * REAL(days_civil(cy, cm, cd) - days_civil(yr, mo, dy), wp) &
++    & + REAL(ch, wp) + REAL(cmi, wp)/60._wp + REAL(cs, wp)/3600._wp
++END FUNCTION m2aer_hours
++
++!> days since 1970-01-01 of a proleptic Gregorian date (H. Hinnant's days_from_civil)
++INTEGER FUNCTION days_civil(y0, m, d)
++  INTEGER, INTENT(in) :: y0, m, d
++  INTEGER :: y, era, yoe, doy, doe
++  y   = y0 - MERGE(1, 0, m <= 2)
++  era = MERGE(y, y-399, y >= 0) / 400
++  yoe = y - era*400
++  doy = (153*(m + MERGE(-3, 9, m > 2)) + 2)/5 + d - 1
++  doe = yoe*365 + yoe/4 - yoe/100 + doy
++  days_civil = era*146097 + doe - 719468
++END FUNCTION days_civil
+ 
+ !!
+ !!-------------------------------------------------------------------------
+--- a/src/namelists/mo_art_nml.f90
++++ b/src/namelists/mo_art_nml.f90
+@@ -71,6 +71,8 @@
+   LOGICAL :: lart_cloudj_aero(max_dom)           !< S8 patch 08: extpar (Tegen) aerosol climatology in Cloud-J
+   REAL(wp) :: art_cloudj_aero_scale(max_dom)     !< S8 patch 08: factor on organics, black carbon, sulfate (Cloud-J only)
+   INTEGER :: iart_cloudj_aero_diag_cell(max_dom) !< S8 patch 08: global cell index (1-based) for a log line, 0 = none
++  CHARACTER(LEN=IART_PATH_LEN) :: &
++    &  cart_cloudj_aero_file(max_dom) !< S8 patch 09: species AOD550 file on the model grid (MERRA-2); '' = Tegen
+   CHARACTER(LEN=IART_PATH_LEN)  :: &
+     &  cart_cheminit_coord           !< Path to chemical initialization coordinate file
+   CHARACTER(LEN=IART_PATH_LEN)  :: &
+@@ -166,6 +168,7 @@
+    &                cart_ext_data_xml, cart_vortex_init_date , cart_cheminit_file,      &
+    &                cart_o3top_file,                                                    &
+    &                lart_cloudj_aero, art_cloudj_aero_scale, iart_cloudj_aero_diag_cell, &
++   &                cart_cloudj_aero_file,                                              &
+    &                cart_cheminit_coord, cart_cheminit_type,                            &
+    &                lart_emiss_turbdiff, nart_substeps_sedi,                            &
+    &                cart_chemtracer_xml, cart_mecca_xml, cart_aerosol_xml,              &
+@@ -227,6 +230,7 @@
+     lart_cloudj_aero(:)           = .FALSE.
+     art_cloudj_aero_scale(:)      = 1._wp
+     iart_cloudj_aero_diag_cell(:) = 0
++    cart_cloudj_aero_file(:)      = ''
+     cart_cheminit_coord   = ''
+     cart_cheminit_type    = ''
+ 
+@@ -433,6 +437,7 @@
+       art_config(jg)%lart_cloudj_aero           = lart_cloudj_aero(jg)
+       art_config(jg)%art_cloudj_aero_scale      = art_cloudj_aero_scale(jg)
+       art_config(jg)%iart_cloudj_aero_diag_cell = iart_cloudj_aero_diag_cell(jg)
++      art_config(jg)%cart_cloudj_aero_file      = TRIM(cart_cloudj_aero_file(jg))
+       art_config(jg)%cart_cheminit_coord   = TRIM(cart_cheminit_coord)
+       art_config(jg)%cart_cheminit_type    = TRIM(cart_cheminit_type)
+ 
+--- a/src/configure_model/mo_art_config.f90
++++ b/src/configure_model/mo_art_config.f90
+@@ -78,6 +78,8 @@
+     REAL(wp) :: art_cloudj_aero_scale     !< S8 patch 08: factor on organics, black carbon, sulfate (Cloud-J only)
+     INTEGER :: iart_cloudj_aero_diag_cell !< S8 patch 08: global cell index (1-based) for a log line, 0 = none
+     CHARACTER(LEN=IART_PATH_LEN) :: &
++      &  cart_cloudj_aero_file        !< S8 patch 09: species AOD550 file on the model grid (MERRA-2); '' = Tegen (patch 08)
++    CHARACTER(LEN=IART_PATH_LEN) :: &
+       &  cart_cheminit_coord          !< Path to chemical initialization coordinate file
+     CHARACTER(LEN=IART_PATH_LEN) :: &
+       &  cart_cheminit_type           !< Type of  chemical initialization coordinate file

@@ -1,0 +1,224 @@
+--- a/externals/art/chemistry/mo_art_photolysis.f90
++++ b/externals/art/chemistry/mo_art_photolysis.f90
+@@ -40,6 +40,9 @@
+   USE mo_art_wrapper_routines,    ONLY: art_get_indices_c
+   
+   USE mo_fjx_lyman,               ONLY: photlyman
++  USE mo_exception,               ONLY: finish, message, message_text   ! S8 patch 07
++  USE mo_impl_constants,          ONLY: max_dom                         ! S8 patch 07
++  USE mo_io_units,                ONLY: find_next_free_unit             ! S8 patch 07
+ #ifdef __ART_GPL
+   USE messy_mecca_kpp_parameters, ONLY: ind_O3
+ #endif
+@@ -52,6 +55,19 @@
+   
+   PUBLIC   ::             &
+       &   art_photolysis  
++
++  ! S8 patch 07: climatological O3 column above the model top for Cloud-J.
++  ! Off unless art_nml cart_o3top_file is set; then Cloud-J's O3 above the
++  ! model top interface is the tabulated column (per cell, bilinear in
++  ! lat/lon, linear in ln p) instead of the top model layer amount.
++  TYPE t_o3top
++    LOGICAL :: ltried = .FALSE.
++    LOGICAL :: linit  = .FALSE.
++    INTEGER :: np     = 0
++    REAL(wp), ALLOCATABLE :: lnp(:)       !< ln of table pressures [Pa], increasing
++    REAL(wp), ALLOCATABLE :: col(:,:,:)   !< O3 column above p (nproma,np,nblks) [molec cm-2]
++  END TYPE t_o3top
++  TYPE(t_o3top), SAVE :: o3top(max_dom)
+          
+ CONTAINS
+ 
+@@ -111,6 +127,7 @@
+   !--- other locals
+   REAL(wp) :: PMID, WLC, ICWC
+   REAL(wp) :: H_scale, ZDEL, PDEL,  F1
++  REAL(wp) :: ptop, col_top, col_l1       ! S8 patch 07
+   INTEGER :: k, L, ANU, NJXU
+ 
+   
+@@ -135,6 +152,13 @@
+ 
+   art_atmo  => p_art_data(jg)%atmo
+   art_photo => p_art_data(jg)%chem%photo
++
++  ! S8 patch 07: read the O3-above-top table once
++  IF (.NOT. o3top(jg)%ltried) THEN
++    o3top(jg)%ltried = .TRUE.
++    IF (LEN_TRIM(art_config(jg)%cart_o3top_file) > 0) &
++      &  CALL art_o3top_init(jg, art_atmo, TRIM(art_config(jg)%cart_o3top_file))
++  ENDIF
+ #ifdef __ART_GPL
+   IF (ALLOCATED(p_art_data(jg)%chem%mecicon%utils%mapping_indices_kpp)) THEN
+     mapping_indices_kpp => p_art_data(jg)%chem%mecicon%utils%mapping_indices_kpp
+@@ -359,6 +383,19 @@
+         art_photo%OOO(L1_) = art_photo%OOO(L_)
+         art_photo%CLF(L1_) = art_photo%CLF(L_)
+ 
++        ! S8 patch 07: O3 above the model top from the climatology.
++        ! Layer L_ spans pres(2)..pres(1)/e and layer L1_ pres(1)/e..0, so both
++        ! reach above the top interface ptop. Keep the model O3 below ptop in
++        ! L_, and take everything above ptop from the table.
++        IF (o3top(jg)%linit) THEN
++          ptop    = art_atmo%pres(jc,1,jb) * SQRT(art_atmo%pres(jc,1,jb) / art_atmo%pres(jc,2,jb))  ! Pa
++          col_top = o3top_above(jg, jc, jb, ptop)
++          col_l1  = o3top_above(jg, jc, jb, 100._wp * art_photo%PPP(L1_))
++          art_photo%OOO(L_)  = art_photo%OOO(L_) * (art_photo%PPP(L_) - 0.01_wp * ptop)  &
++            &                  / (art_photo%PPP(L_) - art_photo%PPP(L1_)) + (col_top - col_l1)
++          art_photo%OOO(L1_) = col_l1
++        ENDIF
++
+         DO L=1,L1_
+           IF ( art_photo%CLF(L) < 0.005_wp ) then
+              !  CLDIW is an integer flag: 1 = water cld, 2 = ice cloud, 3 = both
+@@ -500,6 +537,103 @@
+ 
+ END SUBROUTINE art_photolysis
+ 
++!!
++!!-------------------------------------------------------------------------
++!!
++SUBROUTINE art_o3top_init(jg, art_atmo, fname)
++  ! S8 patch 07: read the O3 column table (s8_icon/scripts/make_o3top_table.py)
++  ! and interpolate it to the cells of this rank.
++  INTEGER, INTENT(in)          :: jg
++  TYPE(t_art_atmo), INTENT(in) :: art_atmo
++  CHARACTER(LEN=*), INTENT(in) :: fname
++
++  CHARACTER(LEN=*), PARAMETER :: routine = 'mo_art_photolysis:art_o3top_init'
++  INTEGER  :: iunit, ios, nlat, nlon, np, i, j, jb, jc, i_startidx, i_endidx
++  REAL(wp) :: la, lo, wx, wy, cmin, cmax, c
++  REAL(wp), ALLOCATABLE :: tlat(:), tlon(:), tp(:), tcol(:,:,:)
++
++  iunit = find_next_free_unit(10, 999)
++  OPEN(iunit, FILE=fname, STATUS='old', ACTION='read', IOSTAT=ios)
++  IF (ios /= 0) CALL finish(routine, 'cannot open '//fname)
++  READ(iunit, *)
++  READ(iunit, *) nlat, nlon, np
++  ALLOCATE(tlat(nlat), tlon(nlon), tp(np), tcol(np, nlon, nlat))
++  READ(iunit, *) tlat
++  READ(iunit, *) tlon
++  READ(iunit, *) tp
++  READ(iunit, *, IOSTAT=ios) tcol
++  IF (ios /= 0) CALL finish(routine, 'short or malformed table '//fname)
++  CLOSE(iunit)
++
++  o3top(jg)%np = np
++  ALLOCATE(o3top(jg)%lnp(np), o3top(jg)%col(art_atmo%nproma, np, art_atmo%nblks))
++  o3top(jg)%lnp(:)     = LOG(tp(:))
++  o3top(jg)%col(:,:,:) = 0._wp
++
++  cmin = HUGE(1._wp)
++  cmax = 0._wp
++  DO jb = art_atmo%i_startblk, art_atmo%i_endblk
++    CALL art_get_indices_c(jg, jb, i_startidx, i_endidx)
++    DO jc = i_startidx, i_endidx
++      la = art_atmo%lat(jc,jb) * rad2deg
++      lo = MODULO(art_atmo%lon(jc,jb) * rad2deg, 360._wp)
++      IF (la < tlat(1) .OR. la > tlat(nlat) .OR. lo < tlon(1) .OR. lo > tlon(nlon)) THEN
++        WRITE(message_text, '(a,2f9.3)') 'cell outside the O3 table, lat/lon ', la, lo
++        CALL finish(routine, message_text)
++      ENDIF
++      j = 1
++      DO WHILE (j < nlat - 1 .AND. tlat(j+1) < la)
++        j = j + 1
++      ENDDO
++      i = 1
++      DO WHILE (i < nlon - 1 .AND. tlon(i+1) < lo)
++        i = i + 1
++      ENDDO
++      wy = (la - tlat(j)) / (tlat(j+1) - tlat(j))
++      wx = (lo - tlon(i)) / (tlon(i+1) - tlon(i))
++      o3top(jg)%col(jc,:,jb) = (1._wp - wy) * ((1._wp - wx) * tcol(:,i,j)   + wx * tcol(:,i+1,j))    &
++        &                    +          wy  * ((1._wp - wx) * tcol(:,i,j+1) + wx * tcol(:,i+1,j+1))
++      c = o3top_above(jg, jc, jb, art_atmo%pres(jc,1,jb))
++      cmin = MIN(cmin, c)
++      cmax = MAX(cmax, c)
++    ENDDO
++  ENDDO
++  o3top(jg)%linit = .TRUE.
++
++  WRITE(message_text, '(a,a,a,2f8.1,a)') 'S8 patch 07: O3 above the model top from ', fname, &
++    &  ', above the top full level min/max ', cmin / 2.6867e16_wp, cmax / 2.6867e16_wp, ' DU (this PE)'
++  CALL message(routine, message_text)
++  DEALLOCATE(tlat, tlon, tp, tcol)
++END SUBROUTINE art_o3top_init
++!!
++!!-------------------------------------------------------------------------
++!!
++FUNCTION o3top_above(jg, jc, jb, p) RESULT(col)
++  ! S8 patch 07: O3 column above pressure p [Pa] in cell (jc,jb) [molec cm-2],
++  ! linear in ln p; above the table top scaled with p.
++  INTEGER,  INTENT(in) :: jg, jc, jb
++  REAL(wp), INTENT(in) :: p
++  REAL(wp) :: col, lp, w
++  INTEGER  :: k, np
++
++  np = o3top(jg)%np
++  lp = LOG(MAX(p, 1.e-3_wp))
++  IF (lp <= o3top(jg)%lnp(1)) THEN
++    col = o3top(jg)%col(jc,1,jb) * p / EXP(o3top(jg)%lnp(1))
++    RETURN
++  ENDIF
++  IF (lp >= o3top(jg)%lnp(np)) &
++    &  CALL finish('mo_art_photolysis:o3top_above', 'pressure below the O3 table bottom')
++  k = 1
++  DO WHILE (o3top(jg)%lnp(k+1) < lp)
++    k = k + 1
++  ENDDO
++  w   = (lp - o3top(jg)%lnp(k)) / (o3top(jg)%lnp(k+1) - o3top(jg)%lnp(k))
++  col = (1._wp - w) * o3top(jg)%col(jc,k,jb) + w * o3top(jg)%col(jc,k+1,jb)
++END FUNCTION o3top_above
++!!
++!!-------------------------------------------------------------------------
++!!
+ END MODULE mo_art_photolysis
+ 
+ 
+--- a/src/namelists/mo_art_nml.f90
++++ b/src/namelists/mo_art_nml.f90
+@@ -67,6 +67,8 @@
+   CHARACTER(LEN=IART_PATH_LEN)  :: &
+     &  cart_cheminit_file(max_dom)   !< Path to chemical initialization file
+   CHARACTER(LEN=IART_PATH_LEN)  :: &
++    &  cart_o3top_file(max_dom)      !< S8 patch 07: O3 column table above the model top for Cloud-J ('' = off)
++  CHARACTER(LEN=IART_PATH_LEN)  :: &
+     &  cart_cheminit_coord           !< Path to chemical initialization coordinate file
+   CHARACTER(LEN=IART_PATH_LEN)  :: &
+       &  cart_cheminit_type          !< type of chemical initialization coordinate file
+@@ -159,6 +161,7 @@
+    &                iart_aero_washout, lart_conv, lart_turb, iart_init_aero,            &
+    &                iart_init_gas, lart_diag_out, lart_diag_xml, cart_emiss_xml_file,   &
+    &                cart_ext_data_xml, cart_vortex_init_date , cart_cheminit_file,      &
++   &                cart_o3top_file,                                                    &
+    &                cart_cheminit_coord, cart_cheminit_type,                            &
+    &                lart_emiss_turbdiff, nart_substeps_sedi,                            &
+    &                cart_chemtracer_xml, cart_mecca_xml, cart_aerosol_xml,              &
+@@ -216,6 +219,7 @@
+     lart_psc              = .FALSE.
+     cart_vortex_init_date = ''
+     cart_cheminit_file(:) = ''
++    cart_o3top_file(:)    = ''
+     cart_cheminit_coord   = ''
+     cart_cheminit_type    = ''
+ 
+@@ -418,6 +422,7 @@
+       art_config(jg)%lart_psc              = lart_psc
+       art_config(jg)%cart_vortex_init_date = TRIM(cart_vortex_init_date)
+       art_config(jg)%cart_cheminit_file    = TRIM(cart_cheminit_file(jg))
++      art_config(jg)%cart_o3top_file       = TRIM(cart_o3top_file(jg))
+       art_config(jg)%cart_cheminit_coord   = TRIM(cart_cheminit_coord)
+       art_config(jg)%cart_cheminit_type    = TRIM(cart_cheminit_type)
+ 
+--- a/src/configure_model/mo_art_config.f90
++++ b/src/configure_model/mo_art_config.f90
+@@ -73,6 +73,8 @@
+     CHARACTER(LEN=IART_PATH_LEN) :: &
+       &  cart_cheminit_file           !< Path to chemical initialization file
+     CHARACTER(LEN=IART_PATH_LEN) :: &
++      &  cart_o3top_file              !< S8 patch 07: O3 column table above the model top for Cloud-J ('' = off)
++    CHARACTER(LEN=IART_PATH_LEN) :: &
+       &  cart_cheminit_coord          !< Path to chemical initialization coordinate file
+     CHARACTER(LEN=IART_PATH_LEN) :: &
+       &  cart_cheminit_type           !< Type of  chemical initialization coordinate file

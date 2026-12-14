@@ -1,0 +1,68 @@
+--- a/externals/art/chemistry/mo_art_full_chemistry.f90
++++ b/externals/art/chemistry/mo_art_full_chemistry.f90
+@@ -33,7 +33,9 @@
+   USE mo_art_wrapper_routines,          ONLY: art_get_indices_c
+   USE messy_mecca_kpp_parameters
+   USE messy_cmn_photol_mem
+-  USE mo_mecicon,                       ONLY: mecicon_call
++  USE mo_mecicon,                       ONLY: mecicon_call, mecicon_kpp_report   ! S8 patch
++  USE mo_exception,                     ONLY: message_text                        ! S8 patch
++  USE mo_math_constants,                ONLY: rad2deg                             ! S8 patch
+   USE mo_art_diagnostics,               ONLY: art_chem_calc_column
+   
+   
+@@ -81,6 +83,10 @@
+     &  art_atmo
+   INTEGER, POINTER :: &
+     &  mapping_indices_kpp(:)
++  ! S8 patch: unit diagnostics
++  REAL(wp), PARAMETER :: dbg_lat(2) = (/ 39.9_wp, 31.2_wp /), dbg_lon(2) = (/ 116.4_wp, 121.5_wp /)
++  REAL(wp) :: zlat, zlon, zcair
++  INTEGER  :: ip, jks
+ 
+ 
+ ! ----------------------------------
+@@ -110,6 +116,34 @@
+     END IF
+   END IF
+ 
++  ! S8 patch: once per model hour, print what KPP receives at the lowest level of
++  ! the cells nearest Beijing and Shanghai. Here p_tracer_now is already converted
++  ! by art_convert_tracers_mmr_Nconc, and mecicon_call copies it unchanged into
++  ! KPP's c(:), so these numbers are KPP's input [cm-3]; vmr = c/cair.
++  IF (current_date%time%minute == 0 .AND. current_date%time%second == 0) THEN
++    jks = art_atmo%nlev
++    DO jb = art_atmo%i_startblk, art_atmo%i_endblk
++      CALL art_get_indices_c(jg, jb, i_startidx, i_endidx)
++      DO jc = i_startidx, i_endidx
++        zlat = art_atmo%lat(jc,jb) * rad2deg
++        zlon = art_atmo%lon(jc,jb) * rad2deg
++        DO ip = 1, 2
++          IF (ABS(zlat - dbg_lat(ip)) < 0.35_wp .AND. ABS(zlon - dbg_lon(ip)) < 0.35_wp) THEN
++            zcair = art_chem%vmr2Nconc(jc,jks,jb)
++            WRITE(message_text,'(a,i2.2,a,2f7.2,a,f9.1,f7.2,a,es11.4,a,2es11.4,a,2es11.4)')    &
++              &  'S8 UNITS h', current_date%time%hour, ' lat/lon', zlat, zlon,                     &
++              &  ' p/T', art_atmo%pres(jc,jks,jb), art_atmo%temp(jc,jks,jb), ' cair', zcair,       &
++              &  ' O3 c,vmr', p_tracer_now(jc,jks,jb,mapping_indices_kpp(ind_O3)),                 &
++              &  p_tracer_now(jc,jks,jb,mapping_indices_kpp(ind_O3)) / zcair,                      &
++              &  ' NO2 c,vmr', p_tracer_now(jc,jks,jb,mapping_indices_kpp(ind_NO2)),               &
++              &  p_tracer_now(jc,jks,jb,mapping_indices_kpp(ind_NO2)) / zcair
++            CALL message('mo_art_full_chemistry', message_text, all_print=.TRUE.)
++          END IF
++        END DO
++      END DO
++    END DO
++  END IF
++
+   DO jb = art_atmo%i_startblk, art_atmo%i_endblk
+     CALL art_get_indices_c(jg, jb, i_startidx, i_endidx)
+ 
+@@ -123,6 +157,8 @@
+     ENDDO
+   ENDDO
+ 
++  CALL mecicon_kpp_report()   ! S8 patch
++
+   DO jb = art_atmo%i_startblk, art_atmo%i_endblk
+     CALL art_get_indices_c(jg, jb, i_startidx, i_endidx)
+ 
