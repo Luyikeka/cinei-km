@@ -75,3 +75,17 @@ Step 1 of the mechanism route needs files outside the repository
 (`caaba-mecca/scenarios.yaml`, `caaba-mecca/harness/common.py`,
 `caaba-mecca/speciation/tables/`, the `cinei` VOC table, the MEIC MIR table,
 the NMVOC product); steps 2 to 5 need only CAABA/MECCA 4.6.0 and `stage.spc`.
+
+## Third round
+
+- **xgboost version.** The spatial distribution depends on the xgboost version
+  through the row and column subsampling (3.4.2 against 3.2.0: 7.7 % of the NOx
+  mass relocated, shipping 26.9 %). Results are reproducible only with xgboost
+  3.2.0. A multi-seed ensemble is the planned way to quantify this sensitivity.
+  The same note is in `03_ml_xgboost/README.md`.
+- **Speciation tables added.** `s7_emission_factors.csv` and `species_map.csv`
+  (without the columns `MIR` and `mass_pct_national`) are now in
+  `05_icon_mapping/s8_speciation/`, and `build_s8_oem.py` reads them there. With
+  these files the 50 km S8 emission file is again bitwise identical in all 161
+  variables to the one used by S8_M2AER_DEPNOX_48H, and the factor table is
+  identical. This closes the first point of "Not fixed" above.

@@ -23,3 +23,11 @@ weights.
 - `slurm/`: the batch calls that produced the final files.
 
 Details: `docs/05_icon_mapping.md`.
+
+`s8_speciation/s7_emission_factors.csv` and `s8_speciation/species_map.csv` are
+the results of the box-model speciation work that `build_s8_oem.py` reads
+(moles of each mechanism class per kg of sector NMVOC; species properties and
+sector mass fractions). The VOC source profiles behind them come from the
+`cinei` package v2.1.2 (`VOC_fractions.csv`, 82 species, 85 profiles). The MIR
+and national mass-fraction columns of the original `species_map.csv` are left
+out; `build_s8_oem.py` does not use them.

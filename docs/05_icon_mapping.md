@@ -15,9 +15,6 @@ ICON grid files; HDD18 for the heating profile.
 - `$CINEI_WORK/cinei_v2.1/static/emep_country_codes.yaml`: copy it from `05_icon_mapping/static/`.
 - `$CINEI_WORK/icon-sens/inputs/xml/tracers_voc_*.xml` (read by the validators): copy them
   from `05_icon_mapping/xml/`.
-- `$CINEI_WORK/caaba-mecca/speciation/s7_emission_factors.csv` and `species_map.csv`
-  (read by `s8_speciation/build_s8_oem.py`): results of the box-model speciation work,
-  not distributed here.
 - ERA5 daily 2 m temperature from the DKRZ pool and the CDO paths are fixed in
   `heating_profile.py` and `geoscf_to_icon_bc.py` (Levante).
 

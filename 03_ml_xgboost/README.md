@@ -16,3 +16,11 @@ and the shared `v4` package used by stages 2 to 4.
 - `slurm/`: batch drivers.
 
 Details: `docs/03_ml_xgboost.md`.
+
+**Dependence on the xgboost version.** The fit uses row and column subsampling
+(`subsample = 0.8`, `colsample_bytree = 0.8`, fixed seed), and the sampling
+differs between xgboost versions. With xgboost 3.4.2 instead of 3.2.0 the
+provincial sector totals are unchanged (they are anchored), but 7.7 % of the
+NOx mass is relocated between cells (shipping 26.9 %). The published product is
+reproducible only with xgboost 3.2.0 (`environment.yml` pins it). A multi-seed
+ensemble is the planned way to quantify this sensitivity.

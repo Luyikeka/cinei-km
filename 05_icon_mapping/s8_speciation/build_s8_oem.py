@@ -19,8 +19,9 @@ import argparse, re, sys
 import numpy as np, pandas as pd, netCDF4 as nc
 
 SRC = CINEI_WORK + '/icon-sens/inputs/oem/VOCCO_NOXMEIC2021_DH_R03B05_2021.nc'
-EF = CINEI_WORK + '/caaba-mecca/speciation/s7_emission_factors.csv'
-SMAP = CINEI_WORK + '/caaba-mecca/speciation/species_map.csv'
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+EF = _os.path.join(_HERE, 's7_emission_factors.csv')      # copies of the box-model speciation results
+SMAP = _os.path.join(_HERE, 'species_map.csv')            # (without the MIR and national mass columns)
 XML = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '06_iconart_interface', 'xml', 'mecca_tracers.xml')
 OUT = CINEI_WORK + '/s8_icon/run/inputs/S8_OEM_MEIC2021_CINEI_R03B05.nc'
 GNFR = list('ABCDEFGHIJKL')
