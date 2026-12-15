@@ -3,17 +3,9 @@
 From the CINEI emission inventory to ICON-ART at 5 km: the code of the main
 pipeline, collected from the working directories into one repository.
 
-```
- satellite and        economic          XGBoost        downscaling      ICON grid         ICON-ART        evaluation
- auxiliary data  -->  statistics   -->  (43 features) -> to 0.05 deg --> mapping      --> interface  -->  (CNEMC,
- (Earth Engine)       (provincial       CINEI v2,        by GNFR         R02B09 5 km,     patches, XML,    satellite)
-                      totals)           NOx              sector          R03B05 50 km     S8 mechanism
- 01_gee_download      02_statistics     03_ml_xgboost    04_downscaling  05_icon_mapping  06_iconart_      07_evaluation
-                                                                                          interface
-```
+![cinei-km workflow: concept, tools, data, compute and storage](docs/cinei_km_pipeline.png)
 
-(The slide figure "From the inventory to ICON-ART at 5 km" is not in the
-repository yet; add it as `docs/pipeline.png` with `git add -f`.)
+Top: the concept; below: tools, data, compute and storage for each of the seven stages (folders 01–07). Compute and storage are given per emission year (inventory) and per simulated month (model).
 
 ## Stages
 
@@ -26,6 +18,17 @@ repository yet; add it as `docs/pipeline.png` with `git add -f`.)
 | 5 | `05_icon_mapping/` | NOx / CO / NMVOC products, temporal and vertical profiles, remapping to the ICON grids, speciation to the S8 classes | OEM emission files on R02B09 and R03B05 |
 | 6 | `06_iconart_interface/` | ICON-ART patches, tracer XML, run scripts, S8 mechanism route (MECCA → KPP → ICON-ART), IC/LBC and MERRA-2 preprocessing | patched ICON-ART binary, run set-up |
 | 7 | `07_evaluation/` | CNEMC station comparison (NMB, two methods), TROPOMI NO2 column pattern check | tables and figures |
+
+Plain-text version of the workflow (fallback for the figure; vector version: `docs/cinei_km_pipeline.svg`):
+
+```
+ satellite and        economic          XGBoost        downscaling      ICON grid         ICON-ART        evaluation
+ auxiliary data  -->  statistics   -->  (43 features) -> to 0.05 deg --> mapping      --> interface  -->  (CNEMC,
+ (Earth Engine)       (provincial       CINEI v2,        by GNFR         R02B09 5 km,     patches, XML,    satellite)
+                      totals)           NOx              sector          R03B05 50 km     S8 mechanism
+ 01_gee_download      02_statistics     03_ml_xgboost    04_downscaling  05_icon_mapping  06_iconart_      07_evaluation
+                                                                                          interface
+```
 
 ## Where the pipeline starts, and what the ICON runs use
 
