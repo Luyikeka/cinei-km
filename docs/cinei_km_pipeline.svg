@@ -1,0 +1,341 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2558" height="3062" viewBox="0 0 2558 3062" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker></defs><rect width="2558" height="3062" fill="#ffffff"/>
+<text x="40" y="68" font-size="54" font-weight="bold" fill="#1f3a5f">cinei-km: concept, tools, data, computation and storage</text>
+<rect x="138.0" y="94" width="676.0" height="50" rx="6" fill="#e8eef6"/>
+<text x="476.0" y="128" font-size="31" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Input data</text>
+<rect x="822.0" y="94" width="676.0" height="50" rx="6" fill="#fdeee4"/>
+<text x="1160.0" y="128" font-size="31" font-weight="bold" fill="#b24c12" text-anchor="middle">Emission inventory</text>
+<rect x="1506.0" y="94" width="1018.0" height="50" rx="6" fill="#e6f0fc"/>
+<text x="2015.0" y="128" font-size="31" font-weight="bold" fill="#1d5fae" text-anchor="middle">km-scale chemistry modelling</text>
+<text x="305" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">1  Satellite data</text>
+<text x="647" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">2  Statistics</text>
+<text x="989" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">3  Machine learning</text>
+<text x="1331" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">4  Downscaling</text>
+<text x="1673" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">5  Model-grid mapping</text>
+<text x="2015" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">6  Chemistry model</text>
+<text x="2357" y="176" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">7  Evaluation</text>
+<rect x="20" y="202" width="2518" height="310" rx="10" fill="#fbfcfe" stroke="#e3e9f1" stroke-width="1"/>
+<text x="62" y="357.0" font-size="34" font-weight="bold" fill="#1f3a5f" text-anchor="middle" transform="rotate(-90 60 357.0)">Concept</text>
+<defs><radialGradient id="glb" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#5bb2e3"/><stop offset="1" stop-color="#174f80"/></radialGradient><radialGradient id="sun" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#f7cf72"/><stop offset="1" stop-color="#e59a2f"/></radialGradient><clipPath id="gclip"><circle cx="0" cy="0" r="58"/></clipPath><clipPath id="mclip"><circle cx="0" cy="0" r="54"/></clipPath><marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f8f"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c9aab"/></marker></defs>
+<g transform="translate(140,222)"><line x1="20.0" y1="0.0" x2="28.0" y2="0.0" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="14.142136520306234" y1="14.142134727155609" x2="19.798991128428728" y2="19.79898861801785" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="2.5358979328683005e-06" y1="19.99999999999984" x2="3.5502571060156207e-06" y2="27.999999999999776" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="-14.142132934004756" y1="14.142138313456634" x2="-19.79898610760666" y2="19.79899363883929" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="-19.999999999999357" y1="5.0717958657365595e-06" x2="-27.999999999999098" y2="7.100514212031184e-06" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="-14.1421401066068" y1="-14.14213114085368" x2="-19.79899614924952" y2="-19.798983597195154" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="-7.607693803045629e-06" y1="-19.99999999999855" x2="-1.065077132426388e-05" y2="-27.999999999997975" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><line x1="14.14212934770237" y1="-14.142141899756746" x2="19.798981086783318" y2="-19.798998659659446" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><circle r="15" fill="url(#sun)"/></g>
+<text x="140" y="278" font-size="22" fill="#c98a2b" text-anchor="middle">insolation</text>
+<polygon points="277,232 291,244 343,304 325,294" fill="#bfe0f0" opacity="0.75"/>
+<g transform="translate(323,318)"><circle r="58" fill="url(#glb)"/><g clip-path="url(#gclip)" fill="none" stroke="#cfe6f5" stroke-width="1" opacity="0.7"><ellipse cx="0" cy="0" rx="58" ry="12"/><ellipse cx="0" cy="0" rx="58" ry="28"/><ellipse cx="0" cy="0" rx="58" ry="44"/><ellipse cx="0" cy="0" rx="14" ry="58"/><ellipse cx="0" cy="0" rx="32" ry="58"/><ellipse cx="0" cy="0" rx="48" ry="58"/><line x1="-58" y1="0" x2="58" y2="0"/><line x1="0" y1="-58" x2="0" y2="58"/></g><circle r="58" fill="none" stroke="#123c63" stroke-width="2"/><rect x="4" y="-26" width="24" height="22" fill="#f2c98a" opacity="0.8" stroke="#e39b3a" stroke-width="1.5" transform="rotate(12 16 -15)"/></g>
+<g transform="translate(283,236) rotate(-25)"><rect x="-46" y="-8" width="30" height="16" fill="#2a6fa1" stroke="#123c63" stroke-width="1"/><rect x="16" y="-8" width="30" height="16" fill="#2a6fa1" stroke="#123c63" stroke-width="1"/><line x1="-38" y1="-8" x2="-38" y2="8" stroke="#a9d1ec" stroke-width="0.8"/><line x1="-30" y1="-8" x2="-30" y2="8" stroke="#a9d1ec" stroke-width="0.8"/><line x1="-22" y1="-8" x2="-22" y2="8" stroke="#a9d1ec" stroke-width="0.8"/><line x1="24" y1="-8" x2="24" y2="8" stroke="#a9d1ec" stroke-width="0.8"/><line x1="32" y1="-8" x2="32" y2="8" stroke="#a9d1ec" stroke-width="0.8"/><line x1="40" y1="-8" x2="40" y2="8" stroke="#a9d1ec" stroke-width="0.8"/><rect x="-16" y="-11" width="32" height="22" rx="6" fill="#26346a"/></g>
+<text x="305" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">satellite data</text>
+<text x="305" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">one common grid</text>
+<line x1="351" y1="306" x2="601" y2="308" stroke="#e8b46a" stroke-width="1.5"/>
+<g transform="translate(647,308)"><rect x="-44" y="-36" width="88" height="72" rx="9" fill="#fbe3bd" stroke="#e8a33d" stroke-width="2"/><rect x="-30" y="4" width="11" height="22" fill="#e39b3a"/><rect x="-14" y="-8" width="11" height="34" fill="#e39b3a"/><rect x="2" y="-18" width="11" height="44" fill="#e39b3a"/><rect x="18" y="-2" width="11" height="28" fill="#e39b3a"/><line x1="-34" y1="27" x2="34" y2="27" stroke="#26346a" stroke-width="2"/><polyline points="-26,-6 -10,-18 6,-26 26,-12" fill="none" stroke="#26346a" stroke-width="2"/></g>
+<text x="647" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">economic statistics</text>
+<text x="647" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">regional totals</text>
+<circle cx="989" cy="300" r="36" fill="#22305e"/>
+<text x="989" y="304" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">ML</text>
+<text x="989" y="320" font-size="9" fill="#c9d3ea" text-anchor="middle">MODEL</text>
+<text x="989" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">machine learning</text>
+<text x="989" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">integration</text>
+<path d="M335,212 Q687,186 963,274" fill="none" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<path d="M695,308 Q919,310 951,304" fill="none" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<g stroke="#9cc3e0" stroke-width="1.2" fill="#dbe9f5"><rect x="1221" y="270" width="20" height="20"/><rect x="1221" y="290" width="20" height="20"/><rect x="1221" y="310" width="20" height="20"/><rect x="1241" y="270" width="20" height="20"/><rect x="1241" y="290" width="20" height="20"/><rect x="1241" y="310" width="20" height="20"/><rect x="1261" y="270" width="20" height="20"/><rect x="1261" y="290" width="20" height="20"/><rect x="1261" y="310" width="20" height="20"/></g>
+<rect x="1241" y="290" width="20" height="20" fill="#f0c78a" stroke="#9cc3e0" stroke-width="1.2"/>
+<text x="1251" y="260" font-size="23" font-weight="bold" fill="#1f3a5f" text-anchor="middle">coarse</text>
+<line x1="1287" y1="300" x2="1347" y2="300" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<text x="1317" y="288" font-size="15" font-style="italic" fill="#1f6f8f" text-anchor="middle">downscale</text>
+<g stroke="#b9d5ea" stroke-width="0.8" fill="#e8f1f9"><rect x="1357" y="270" width="6" height="6"/><rect x="1357" y="276" width="6" height="6"/><rect x="1357" y="282" width="6" height="6"/><rect x="1357" y="288" width="6" height="6"/><rect x="1357" y="294" width="6" height="6"/><rect x="1357" y="300" width="6" height="6"/><rect x="1357" y="306" width="6" height="6"/><rect x="1357" y="312" width="6" height="6"/><rect x="1357" y="318" width="6" height="6"/><rect x="1357" y="324" width="6" height="6"/><rect x="1363" y="270" width="6" height="6"/><rect x="1363" y="276" width="6" height="6"/><rect x="1363" y="282" width="6" height="6"/><rect x="1363" y="288" width="6" height="6"/><rect x="1363" y="294" width="6" height="6"/><rect x="1363" y="300" width="6" height="6"/><rect x="1363" y="306" width="6" height="6"/><rect x="1363" y="312" width="6" height="6"/><rect x="1363" y="318" width="6" height="6"/><rect x="1363" y="324" width="6" height="6"/><rect x="1369" y="270" width="6" height="6"/><rect x="1369" y="276" width="6" height="6"/><rect x="1369" y="282" width="6" height="6"/><rect x="1369" y="288" width="6" height="6"/><rect x="1369" y="294" width="6" height="6"/><rect x="1369" y="300" width="6" height="6"/><rect x="1369" y="306" width="6" height="6"/><rect x="1369" y="312" width="6" height="6"/><rect x="1369" y="318" width="6" height="6"/><rect x="1369" y="324" width="6" height="6"/><rect x="1375" y="270" width="6" height="6"/><rect x="1375" y="276" width="6" height="6"/><rect x="1375" y="282" width="6" height="6"/><rect x="1375" y="288" width="6" height="6"/><rect x="1375" y="294" width="6" height="6"/><rect x="1375" y="300" width="6" height="6"/><rect x="1375" y="306" width="6" height="6"/><rect x="1375" y="312" width="6" height="6"/><rect x="1375" y="318" width="6" height="6"/><rect x="1375" y="324" width="6" height="6"/><rect x="1381" y="270" width="6" height="6"/><rect x="1381" y="276" width="6" height="6"/><rect x="1381" y="282" width="6" height="6"/><rect x="1381" y="288" width="6" height="6"/><rect x="1381" y="294" width="6" height="6"/><rect x="1381" y="300" width="6" height="6"/><rect x="1381" y="306" width="6" height="6"/><rect x="1381" y="312" width="6" height="6"/><rect x="1381" y="318" width="6" height="6"/><rect x="1381" y="324" width="6" height="6"/><rect x="1387" y="270" width="6" height="6"/><rect x="1387" y="276" width="6" height="6"/><rect x="1387" y="282" width="6" height="6"/><rect x="1387" y="288" width="6" height="6"/><rect x="1387" y="294" width="6" height="6"/><rect x="1387" y="300" width="6" height="6"/><rect x="1387" y="306" width="6" height="6"/><rect x="1387" y="312" width="6" height="6"/><rect x="1387" y="318" width="6" height="6"/><rect x="1387" y="324" width="6" height="6"/><rect x="1393" y="270" width="6" height="6"/><rect x="1393" y="276" width="6" height="6"/><rect x="1393" y="282" width="6" height="6"/><rect x="1393" y="288" width="6" height="6"/><rect x="1393" y="294" width="6" height="6"/><rect x="1393" y="300" width="6" height="6"/><rect x="1393" y="306" width="6" height="6"/><rect x="1393" y="312" width="6" height="6"/><rect x="1393" y="318" width="6" height="6"/><rect x="1393" y="324" width="6" height="6"/><rect x="1399" y="270" width="6" height="6"/><rect x="1399" y="276" width="6" height="6"/><rect x="1399" y="282" width="6" height="6"/><rect x="1399" y="288" width="6" height="6"/><rect x="1399" y="294" width="6" height="6"/><rect x="1399" y="300" width="6" height="6"/><rect x="1399" y="306" width="6" height="6"/><rect x="1399" y="312" width="6" height="6"/><rect x="1399" y="318" width="6" height="6"/><rect x="1399" y="324" width="6" height="6"/><rect x="1405" y="270" width="6" height="6"/><rect x="1405" y="276" width="6" height="6"/><rect x="1405" y="282" width="6" height="6"/><rect x="1405" y="288" width="6" height="6"/><rect x="1405" y="294" width="6" height="6"/><rect x="1405" y="300" width="6" height="6"/><rect x="1405" y="306" width="6" height="6"/><rect x="1405" y="312" width="6" height="6"/><rect x="1405" y="318" width="6" height="6"/><rect x="1405" y="324" width="6" height="6"/><rect x="1411" y="270" width="6" height="6"/><rect x="1411" y="276" width="6" height="6"/><rect x="1411" y="282" width="6" height="6"/><rect x="1411" y="288" width="6" height="6"/><rect x="1411" y="294" width="6" height="6"/><rect x="1411" y="300" width="6" height="6"/><rect x="1411" y="306" width="6" height="6"/><rect x="1411" y="312" width="6" height="6"/><rect x="1411" y="318" width="6" height="6"/><rect x="1411" y="324" width="6" height="6"/></g>
+<rect x="1381" y="294" width="6" height="6" fill="#e39b3a"/>
+<rect x="1387" y="294" width="6" height="6" fill="#f0c78a"/>
+<rect x="1381" y="300" width="6" height="6" fill="#f0c78a"/>
+<rect x="1387" y="300" width="6" height="6" fill="#f6dcb2"/>
+<text x="1387" y="260" font-size="23" font-weight="bold" fill="#1f3a5f" text-anchor="middle">fine</text>
+<text x="1331" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">downscaling</text>
+<text x="1331" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">coarse to fine</text>
+<line x1="1029" y1="300" x2="1213" y2="300" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<g stroke="#b9d5ea" stroke-width="0.8" fill="#e8f1f9"><rect x="1637" y="264" width="8" height="8"/><rect x="1637" y="272" width="8" height="8"/><rect x="1637" y="280" width="8" height="8"/><rect x="1637" y="288" width="8" height="8"/><rect x="1637" y="296" width="8" height="8"/><rect x="1637" y="304" width="8" height="8"/><rect x="1637" y="312" width="8" height="8"/><rect x="1637" y="320" width="8" height="8"/><rect x="1637" y="328" width="8" height="8"/><rect x="1645" y="264" width="8" height="8"/><rect x="1645" y="272" width="8" height="8"/><rect x="1645" y="280" width="8" height="8"/><rect x="1645" y="288" width="8" height="8"/><rect x="1645" y="296" width="8" height="8"/><rect x="1645" y="304" width="8" height="8"/><rect x="1645" y="312" width="8" height="8"/><rect x="1645" y="320" width="8" height="8"/><rect x="1645" y="328" width="8" height="8"/><rect x="1653" y="264" width="8" height="8"/><rect x="1653" y="272" width="8" height="8"/><rect x="1653" y="280" width="8" height="8"/><rect x="1653" y="288" width="8" height="8"/><rect x="1653" y="296" width="8" height="8"/><rect x="1653" y="304" width="8" height="8"/><rect x="1653" y="312" width="8" height="8"/><rect x="1653" y="320" width="8" height="8"/><rect x="1653" y="328" width="8" height="8"/><rect x="1661" y="264" width="8" height="8"/><rect x="1661" y="272" width="8" height="8"/><rect x="1661" y="280" width="8" height="8"/><rect x="1661" y="288" width="8" height="8"/><rect x="1661" y="296" width="8" height="8"/><rect x="1661" y="304" width="8" height="8"/><rect x="1661" y="312" width="8" height="8"/><rect x="1661" y="320" width="8" height="8"/><rect x="1661" y="328" width="8" height="8"/><rect x="1669" y="264" width="8" height="8"/><rect x="1669" y="272" width="8" height="8"/><rect x="1669" y="280" width="8" height="8"/><rect x="1669" y="288" width="8" height="8"/><rect x="1669" y="296" width="8" height="8"/><rect x="1669" y="304" width="8" height="8"/><rect x="1669" y="312" width="8" height="8"/><rect x="1669" y="320" width="8" height="8"/><rect x="1669" y="328" width="8" height="8"/><rect x="1677" y="264" width="8" height="8"/><rect x="1677" y="272" width="8" height="8"/><rect x="1677" y="280" width="8" height="8"/><rect x="1677" y="288" width="8" height="8"/><rect x="1677" y="296" width="8" height="8"/><rect x="1677" y="304" width="8" height="8"/><rect x="1677" y="312" width="8" height="8"/><rect x="1677" y="320" width="8" height="8"/><rect x="1677" y="328" width="8" height="8"/><rect x="1685" y="264" width="8" height="8"/><rect x="1685" y="272" width="8" height="8"/><rect x="1685" y="280" width="8" height="8"/><rect x="1685" y="288" width="8" height="8"/><rect x="1685" y="296" width="8" height="8"/><rect x="1685" y="304" width="8" height="8"/><rect x="1685" y="312" width="8" height="8"/><rect x="1685" y="320" width="8" height="8"/><rect x="1685" y="328" width="8" height="8"/><rect x="1693" y="264" width="8" height="8"/><rect x="1693" y="272" width="8" height="8"/><rect x="1693" y="280" width="8" height="8"/><rect x="1693" y="288" width="8" height="8"/><rect x="1693" y="296" width="8" height="8"/><rect x="1693" y="304" width="8" height="8"/><rect x="1693" y="312" width="8" height="8"/><rect x="1693" y="320" width="8" height="8"/><rect x="1693" y="328" width="8" height="8"/><rect x="1701" y="264" width="8" height="8"/><rect x="1701" y="272" width="8" height="8"/><rect x="1701" y="280" width="8" height="8"/><rect x="1701" y="288" width="8" height="8"/><rect x="1701" y="296" width="8" height="8"/><rect x="1701" y="304" width="8" height="8"/><rect x="1701" y="312" width="8" height="8"/><rect x="1701" y="320" width="8" height="8"/><rect x="1701" y="328" width="8" height="8"/></g>
+<rect x="1669" y="288" width="8" height="8" fill="#e39b3a"/>
+<rect x="1661" y="296" width="8" height="8" fill="#f0c78a"/>
+<rect x="1677" y="296" width="8" height="8" fill="#f0c78a"/>
+<rect x="1669" y="296" width="8" height="8" fill="#e39b3a"/>
+<rect x="1669" y="304" width="8" height="8" fill="#f6dcb2"/>
+<rect x="1685" y="312" width="8" height="8" fill="#f6dcb2"/>
+<clipPath id="sqclip"><rect x="1637" y="264" width="72" height="72"/></clipPath>
+<g clip-path="url(#sqclip)" stroke="#2f86c0" stroke-width="1.1" opacity="0.75"><line x1="1583" y1="336" x2="1624.6" y2="264"/><line x1="1583" y1="264" x2="1624.6" y2="336"/><line x1="1601" y1="336" x2="1642.6" y2="264"/><line x1="1601" y1="264" x2="1642.6" y2="336"/><line x1="1619" y1="336" x2="1660.6" y2="264"/><line x1="1619" y1="264" x2="1660.6" y2="336"/><line x1="1637" y1="336" x2="1678.6" y2="264"/><line x1="1637" y1="264" x2="1678.6" y2="336"/><line x1="1655" y1="336" x2="1696.6" y2="264"/><line x1="1655" y1="264" x2="1696.6" y2="336"/><line x1="1673" y1="336" x2="1714.6" y2="264"/><line x1="1673" y1="264" x2="1714.6" y2="336"/><line x1="1691" y1="336" x2="1732.6" y2="264"/><line x1="1691" y1="264" x2="1732.6" y2="336"/><line x1="1709" y1="336" x2="1750.6" y2="264"/><line x1="1709" y1="264" x2="1750.6" y2="336"/><line x1="1637" y1="264" x2="1709" y2="264"/><line x1="1637" y1="282" x2="1709" y2="282"/><line x1="1637" y1="300" x2="1709" y2="300"/><line x1="1637" y1="318" x2="1709" y2="318"/><line x1="1637" y1="336" x2="1709" y2="336"/></g>
+<rect x="1637" y="264" width="72" height="72" fill="none" stroke="#5b8fb8" stroke-width="1.5"/>
+<text x="1673" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">fine-scale emissions</text>
+<text x="1673" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">on the model grid</text>
+<line x1="1423" y1="300" x2="1627" y2="300" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<g transform="translate(2015,300)"><circle r="54" fill="#3a93c8"/><g clip-path="url(#mclip)"><polygon points="-27,0 -9,0 -18,-17.3" fill="#1f5f92"/><polygon points="9,17.3 27,17.3 18,0.0" fill="#1f5f92"/><polygon points="-9,-17.3 9,-17.3 0,-34.6" fill="#1f5f92"/><polygon points="18,-17.3 36,-17.3 27,-34.6" fill="#1f5f92"/><polygon points="-36,34.6 -18,34.6 -27,17.3" fill="#1f5f92"/><polygon points="0,34.6 18,34.6 9,17.3" fill="#1f5f92"/><g stroke="#e6f2fb" stroke-width="1.3"><line x1="-168" y1="60" x2="-98.4" y2="-60"/><line x1="-48" y1="60" x2="-117.6" y2="-60"/><line x1="-150" y1="60" x2="-80.4" y2="-60"/><line x1="-30" y1="60" x2="-99.6" y2="-60"/><line x1="-132" y1="60" x2="-62.4" y2="-60"/><line x1="-12" y1="60" x2="-81.6" y2="-60"/><line x1="-114" y1="60" x2="-44.4" y2="-60"/><line x1="6" y1="60" x2="-63.6" y2="-60"/><line x1="-96" y1="60" x2="-26.4" y2="-60"/><line x1="24" y1="60" x2="-45.6" y2="-60"/><line x1="-78" y1="60" x2="-8.4" y2="-60"/><line x1="42" y1="60" x2="-27.6" y2="-60"/><line x1="-60" y1="60" x2="9.6" y2="-60"/><line x1="60" y1="60" x2="-9.6" y2="-60"/><line x1="-42" y1="60" x2="27.6" y2="-60"/><line x1="78" y1="60" x2="8.4" y2="-60"/><line x1="-24" y1="60" x2="45.6" y2="-60"/><line x1="96" y1="60" x2="26.4" y2="-60"/><line x1="-6" y1="60" x2="63.6" y2="-60"/><line x1="114" y1="60" x2="44.4" y2="-60"/><line x1="12" y1="60" x2="81.6" y2="-60"/><line x1="132" y1="60" x2="62.4" y2="-60"/><line x1="30" y1="60" x2="99.6" y2="-60"/><line x1="150" y1="60" x2="80.4" y2="-60"/><line x1="48" y1="60" x2="117.6" y2="-60"/><line x1="168" y1="60" x2="98.4" y2="-60"/><line x1="-60" y1="-51.900000000000006" x2="60" y2="-51.900000000000006"/><line x1="-60" y1="-34.6" x2="60" y2="-34.6"/><line x1="-60" y1="-17.3" x2="60" y2="-17.3"/><line x1="-60" y1="0.0" x2="60" y2="0.0"/><line x1="-60" y1="17.3" x2="60" y2="17.3"/><line x1="-60" y1="34.6" x2="60" y2="34.6"/><line x1="-60" y1="51.900000000000006" x2="60" y2="51.900000000000006"/></g></g><circle r="54" fill="none" stroke="#123c63" stroke-width="2.2"/></g>
+<text x="1915" y="212" font-size="22" fill="#6b7a8c" text-anchor="middle">meteorology</text>
+<text x="2133" y="212" font-size="22" fill="#6b7a8c" text-anchor="middle">chemical boundaries</text>
+<path d="M1953,212 Q1959,232 1985,252" fill="none" stroke="#8c9aab" stroke-width="1.6" marker-end="url(#ahG)"/>
+<path d="M2077,212 Q2071,232 2045,252" fill="none" stroke="#8c9aab" stroke-width="1.6" marker-end="url(#ahG)"/>
+<text x="2015" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">km-scale chemistry</text>
+<text x="2015" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">model simulation</text>
+<line x1="1719" y1="300" x2="1951" y2="300" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<g transform="translate(2357,300)"><rect x="-46" y="-38" width="92" height="76" rx="9" fill="#fbe3bd" stroke="#e8a33d" stroke-width="2"/><line x1="-34" y1="28" x2="34" y2="28" stroke="#26346a" stroke-width="1.8"/><line x1="-34" y1="28" x2="-34" y2="-28" stroke="#26346a" stroke-width="1.8"/><line x1="-32" y1="26" x2="32" y2="-28" stroke="#26346a" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="-24" cy="18" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/><circle cx="-14" cy="6" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/><circle cx="-6" cy="9" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/><circle cx="2" cy="-4" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/><circle cx="10" cy="-2" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/><circle cx="16" cy="-14" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/><circle cx="24" cy="-20" r="4.2" fill="#e39b3a" stroke="#a8661d" stroke-width="0.8"/></g>
+<text x="2357" y="424" font-size="30" font-weight="bold" fill="#1f3a5f" text-anchor="middle">evaluation</text>
+<text x="2357" y="454" font-size="25" fill="#6b7a8c" text-anchor="middle">observations</text>
+<line x1="2079" y1="300" x2="2301" y2="300" stroke="#1f6f8f" stroke-width="2.4" marker-end="url(#ahT)"/>
+<path d="M2357,466 Q2357,492 2297,492 L1129,492 Q1113,492 1113,476 L1113,344 Q1113,324 1025,320" fill="none" stroke="#1f6f8f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahT)"/>
+<rect x="1263.0" y="476" width="820" height="34" fill="#fbfcfe"/>
+<text x="1673.0" y="502" font-size="27" font-style="italic" fill="#1f6f8f" text-anchor="middle">feedback: does the optimised inventory improve the simulation?</text>
+<rect x="20" y="526" width="2518" height="466" rx="10" fill="#f3f6fa"/>
+<text x="62" y="759.0" font-size="34" font-weight="bold" fill="#1f3a5f" text-anchor="middle" transform="rotate(-90 60 759.0)">Tools</text>
+<rect x="144.0" y="540" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="305" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Google Earth Engine</text>
+<text x="305" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">Code Editor (JS),</text>
+<text x="305" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">earthengine-api 1.7</text>
+<rect x="144.0" y="677" width="322" height="159" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="305" y="708" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Python 3.11</text>
+<text x="305" y="743" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">rasterio, geopandas,</text>
+<text x="305" y="778" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">xarray, numpy</text>
+<text x="305" y="813" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">CDO</text>
+<rect x="486.0" y="540" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="647" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Python</text>
+<text x="647" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">geopandas, rasterio,</text>
+<text x="647" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">xarray</text>
+<rect x="486.0" y="677" width="322" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="647" y="708" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">GADM rasterisation</text>
+<text x="647" y="743" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">provincial anchoring</text>
+<rect x="828.0" y="540" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="989" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">XGBoost 3.2.0</text>
+<text x="989" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">per sector, 200 trees,</text>
+<text x="989" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">depth 6, lr 0.1</text>
+<rect x="828.0" y="677" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="989" y="708" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">scikit-learn 1.8</text>
+<text x="989" y="743" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">pandas, numpy</text>
+<text x="989" y="778" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">5-fold provincial CV</text>
+<rect x="1170.0" y="540" width="322" height="159" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="1331" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">dasymetric split</text>
+<text x="1331" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">0.1° → 0.05°</text>
+<text x="1331" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">proxy weights</text>
+<text x="1331" y="676" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">+ fallback chain</text>
+<rect x="1170.0" y="712" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="1331" y="743" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">anchoring to</text>
+<text x="1331" y="778" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">provincial totals,</text>
+<text x="1331" y="813" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">acceptance tests</text>
+<rect x="1512.0" y="540" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="1673" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">CDO 2.x (gencon)</text>
+<text x="1673" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">conservative remap</text>
+<text x="1673" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">to ICON triangles</text>
+<rect x="1512.0" y="677" width="322" height="194" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="1673" y="708" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">xarray, netCDF4</text>
+<text x="1673" y="743" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">MEIC 2021</text>
+<text x="1673" y="778" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">re-anchoring</text>
+<text x="1673" y="813" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">heating-degree-day</text>
+<text x="1673" y="848" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">profile, S8 speciation</text>
+<rect x="1854.0" y="540" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">ICON-ART</text>
+<text x="2015" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">icon-2025.10</text>
+<text x="2015" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">+ 8 own patches</text>
+<rect x="1854.0" y="677" width="322" height="194" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="708" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">CAABA/MECCA 4.6.0</text>
+<text x="2015" y="743" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">→ KPP 2.2.3_rs3</text>
+<text x="2015" y="778" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">(Rosenbrock)</text>
+<text x="2015" y="813" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">Cloud-J v7.4</text>
+<text x="2015" y="848" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">Wesely deposition</text>
+<rect x="1854.0" y="884" width="322" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="915" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Intel oneAPI 2022</text>
+<text x="2015" y="950" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">OpenMPI 4.1, Slurm</text>
+<rect x="2196.0" y="540" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2357" y="571" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Python</text>
+<text x="2357" y="606" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">xarray, pandas,</text>
+<text x="2357" y="641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">cartopy, shapely</text>
+<rect x="2196.0" y="677" width="322" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2357" y="708" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">NMB: cell-hour and</text>
+<text x="2357" y="743" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">station-median</text>
+<rect x="20" y="1006" width="2518" height="712" rx="10" fill="#f8f6f3"/>
+<text x="62" y="1362.0" font-size="34" font-weight="bold" fill="#1f3a5f" text-anchor="middle" transform="rotate(-90 60 1362.0)">Data</text>
+<rect x="144.0" y="1020" width="322" height="369" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="305" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">17 satellite and</text>
+<text x="305" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">geospatial products</text>
+<text x="305" y="1121" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">TROPOMI NO2, SO2,</text>
+<text x="305" y="1156" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">HCHO, CO, CH4,</text>
+<text x="305" y="1191" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">VIIRS + Black Marble</text>
+<text x="305" y="1226" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">night lights,</text>
+<text x="305" y="1261" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">MODIS, WorldCover,</text>
+<text x="305" y="1296" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">Dynamic World, GHSL,</text>
+<text x="305" y="1331" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">WorldPop, SRTM, GFW,</text>
+<text x="305" y="1366" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">WRI power plants, OSM</text>
+<rect x="144.0" y="1402" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="305" y="1433" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">NO2 flux divergence</text>
+<text x="305" y="1468" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">TROPOMI + ERA5 wind</text>
+<text x="305" y="1503" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">+ GEOS-CF, 2019–24</text>
+<line x1="305" y1="1535" x2="305" y2="1567" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="144.0" y="1575" width="322" height="124" rx="8" fill="#fff4ec" stroke="#f47230" stroke-width="1.6"/>
+<text x="305" y="1606" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">43-feature table</text>
+<text x="305" y="1641" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">0.05°, 1600 × 1000</text>
+<text x="305" y="1676" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">parquet</text>
+<rect x="486.0" y="1020" width="322" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="647" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">CINEI v1.1</text>
+<text x="647" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">0.25°, 2020 (Zenodo)</text>
+<rect x="486.0" y="1122" width="322" height="118" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="647" y="1153" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">MEIC 0.1° grid 2017</text>
+<text x="647" y="1188" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">(training target)</text>
+<text x="647" y="1223" font-size="22" font-style="italic" fill="#8a6d1f" text-anchor="middle">restricted</text>
+<rect x="486.0" y="1253" width="322" height="118" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="647" y="1284" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">MEIC v2 provincial</text>
+<text x="647" y="1319" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">accounts 2021</text>
+<text x="647" y="1354" font-size="22" font-style="italic" fill="#8a6d1f" text-anchor="middle">restricted</text>
+<rect x="486.0" y="1384" width="322" height="54" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="647" y="1415" font-size="28" font-weight="normal" fill="#1f3a5f" text-anchor="middle">GADM provinces</text>
+<line x1="647" y1="1447" x2="647" y2="1479" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="486.0" y="1487" width="322" height="118" rx="8" fill="#fff4ec" stroke="#f47230" stroke-width="1.6"/>
+<text x="647" y="1518" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">anchors.json</text>
+<text x="647" y="1553" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">provincial totals</text>
+<text x="647" y="1588" font-size="22" font-style="italic" fill="#8a6d1f" text-anchor="middle">restricted</text>
+<rect x="828.0" y="1020" width="322" height="229" rx="8" fill="#fff4ec" stroke="#f47230" stroke-width="1.6"/>
+<text x="989" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">sectoral proxy fields</text>
+<text x="989" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">0.1°, 800 × 500</text>
+<text x="989" y="1121" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">6 GNFR sectors</text>
+<text x="989" y="1156" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">energy, industry,</text>
+<text x="989" y="1191" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">residential, transport,</text>
+<text x="989" y="1226" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">agriculture, shipping</text>
+<rect x="1170.0" y="1020" width="322" height="159" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="1331" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">fine-grid proxies</text>
+<text x="1331" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">built-up, night lights,</text>
+<text x="1331" y="1121" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">population, roads,</text>
+<text x="1331" y="1156" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">cropland, vessels</text>
+<line x1="1331" y1="1188" x2="1331" y2="1220" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1170.0" y="1228" width="322" height="159" rx="8" fill="#fff4ec" stroke="#f47230" stroke-width="1.6"/>
+<text x="1331" y="1259" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">NOX_xgboost_005deg</text>
+<text x="1331" y="1294" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">_2020_v4.nc</text>
+<text x="1331" y="1329" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">0.05°, 6 sectors</text>
+<text x="1331" y="1364" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">20.97 Tg NOx / yr</text>
+<rect x="1512.0" y="1020" width="322" height="194" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="1673" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">ICON grids</text>
+<text x="1673" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">R02B09 5 km:</text>
+<text x="1673" y="1121" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">1,008,236 cells</text>
+<text x="1673" y="1156" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">R03B05 50 km:</text>
+<text x="1673" y="1191" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">9,316 cells</text>
+<line x1="1673" y1="1223" x2="1673" y2="1255" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1512.0" y="1263" width="322" height="258" rx="8" fill="#eef5fd" stroke="#257de0" stroke-width="1.6"/>
+<text x="1673" y="1294" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">S8 OEM emissions</text>
+<text x="1673" y="1329" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">9 VOC classes, NO,</text>
+<text x="1673" y="1364" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">NO2, CO × 13 sectors</text>
+<text x="1673" y="1399" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">profiles: hour, week,</text>
+<text x="1673" y="1434" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">month; 7 layers</text>
+<text x="1673" y="1469" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">to 1.1 km</text>
+<text x="1673" y="1504" font-size="22" font-style="italic" fill="#8a6d1f" text-anchor="middle">restricted (MEIC-scaled)</text>
+<rect x="1854.0" y="1020" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">ERA5</text>
+<text x="2015" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">IC + 3-hourly LBC</text>
+<text x="2015" y="1121" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">137 levels</text>
+<rect x="1854.0" y="1157" width="322" height="124" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="1188" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">GEOS-CF</text>
+<text x="2015" y="1223" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">chemistry IC + LBC</text>
+<text x="2015" y="1258" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">16 species</text>
+<rect x="1854.0" y="1294" width="322" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="1325" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">MERRA-2 aerosol</text>
+<text x="2015" y="1360" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">hourly AOD by species</text>
+<rect x="1854.0" y="1396" width="322" height="54" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2015" y="1427" font-size="28" font-weight="normal" fill="#1f3a5f" text-anchor="middle">Zonda grids, extpar</text>
+<line x1="2015" y1="1459" x2="2015" y2="1491" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1854.0" y="1499" width="322" height="89" rx="8" fill="#eef5fd" stroke="#257de0" stroke-width="1.6"/>
+<text x="2015" y="1530" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">hourly NetCDF</text>
+<text x="2015" y="1565" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">output</text>
+<rect x="2196.0" y="1020" width="322" height="118" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2357" y="1051" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">CNEMC hourly</text>
+<text x="2357" y="1086" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">stations</text>
+<text x="2357" y="1121" font-size="22" font-style="italic" fill="#8a6d1f" text-anchor="middle">restricted</text>
+<rect x="2196.0" y="1151" width="322" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="2357" y="1182" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">TROPOMI NO2</text>
+<text x="2357" y="1217" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">AERONET AOD</text>
+<line x1="2357" y1="1249" x2="2357" y2="1281" stroke="#1f3a5f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="2196.0" y="1289" width="322" height="89" rx="8" fill="#eef5fd" stroke="#257de0" stroke-width="1.6"/>
+<text x="2357" y="1320" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">NMB tables, maps,</text>
+<text x="2357" y="1355" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">diurnal cycles</text>
+<rect x="20" y="1732" width="2518" height="504" rx="10" fill="#f7f3f8"/>
+<text x="62" y="1984.0" font-size="34" font-weight="bold" fill="#1f3a5f" text-anchor="middle" transform="rotate(-90 60 1984.0)">Computation</text>
+<rect x="144.0" y="1746" width="322" height="194" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="305" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per emission year</text>
+<text x="305" y="1812" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">Earth Engine:</text>
+<text x="305" y="1847" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">8.6 EECU-h</text>
+<text x="305" y="1882" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">Levante: &lt; 0.1 node-h</text>
+<text x="305" y="1917" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">(DDf months)</text>
+<rect x="486.0" y="1746" width="322" height="89" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="647" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">once</text>
+<text x="647" y="1812" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">login node, seconds</text>
+<rect x="828.0" y="1746" width="322" height="124" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="989" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per emission year</text>
+<text x="989" y="1812" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">stages 3 + 4:</text>
+<text x="989" y="1847" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">&lt; 0.01 node-h</text>
+<rect x="1170.0" y="1746" width="322" height="54" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="1331" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">(with stage 3)</text>
+<rect x="1512.0" y="1746" width="322" height="124" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="1673" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per emission year</text>
+<text x="1673" y="1812" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">&lt; 1 node-h</text>
+<text x="1673" y="1847" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">per grid</text>
+<rect x="1854.0" y="1746" width="322" height="299" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="2015" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">5 km, per sim. month</text>
+<text x="2015" y="1812" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">≈ 2,380 node-h</text>
+<text x="2015" y="1847" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">(79 per day)</text>
+<text x="2015" y="1882" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">16 nodes × 128 ranks</text>
+<text x="2015" y="1917" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">KPP 89 % of time</text>
+<text x="2015" y="1952" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">wall clock 10–17 days</text>
+<text x="2015" y="1987" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">incl. queue</text>
+<text x="2015" y="2022" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">+ IC/LBC build ≈ 5</text>
+<rect x="1854.0" y="2058" width="322" height="159" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="2015" y="2089" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">50 km, per sim. month</text>
+<text x="2015" y="2124" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">≈ 6 node-h</text>
+<text x="2015" y="2159" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">1 node, about 6 h</text>
+<text x="2015" y="2194" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">+ IC/LBC build ≈ 1</text>
+<rect x="2196.0" y="1746" width="322" height="124" rx="8" fill="#ffffff" stroke="#7a4f9a" stroke-width="1.6"/>
+<text x="2357" y="1777" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per run</text>
+<text x="2357" y="1812" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">small: about 3 %</text>
+<text x="2357" y="1847" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">of the run cost</text>
+<rect x="20" y="2250" width="2518" height="712" rx="10" fill="#f2f7f3"/>
+<text x="62" y="2606.0" font-size="34" font-weight="bold" fill="#1f3a5f" text-anchor="middle" transform="rotate(-90 60 2606.0)">Storage</text>
+<rect x="144.0" y="2264" width="322" height="124" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="305" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per emission year</text>
+<text x="305" y="2330" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">8 GB inputs</text>
+<text x="305" y="2365" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">+ 6.6 GB one-off</text>
+<rect x="486.0" y="2264" width="322" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="647" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">once</text>
+<text x="647" y="2330" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">1.2 GiB</text>
+<rect x="828.0" y="2264" width="322" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="989" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per emission year</text>
+<text x="989" y="2330" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">product 7 MB</text>
+<rect x="1170.0" y="2264" width="322" height="54" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="1331" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">(with stage 3)</text>
+<rect x="1512.0" y="2264" width="322" height="124" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="1673" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">per emission year</text>
+<text x="1673" y="2330" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">OEM file 88 MB (5 km)</text>
+<text x="1673" y="2365" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">1.6 MB (50 km)</text>
+<rect x="1854.0" y="2264" width="322" height="334" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="2015" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">5 km, per sim. month</text>
+<text x="2015" y="2330" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">output 302 GB</text>
+<text x="2015" y="2365" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">(2D 70, 3D 233)</text>
+<text x="2015" y="2400" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">inputs 270 GB</text>
+<text x="2015" y="2435" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">(ERA5 92,</text>
+<text x="2015" y="2470" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">GEOS-CF 170,</text>
+<text x="2015" y="2505" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">MERRA-2 6)</text>
+<text x="2015" y="2540" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">restart 83 GB each</text>
+<text x="2015" y="2575" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">→ ≈ 655 GB / month</text>
+<rect x="1854.0" y="2611" width="322" height="124" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="2015" y="2642" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">50 km, per sim. month</text>
+<text x="2015" y="2677" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">output 125 GB</text>
+<text x="2015" y="2712" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">inputs 21 GB</text>
+<rect x="2196.0" y="2264" width="322" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="2357" y="2295" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">once</text>
+<text x="2357" y="2330" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">CNEMC 6.3 GiB</text>
+<rect x="144.0" y="2756" width="2374.0" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="1331.0" y="2789" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">DKRZ Levante /work: all inputs, products, runs and outputs</text>
+<text x="1331.0" y="2824" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">project quota 46 TiB; 5 km runs copied from /scratch to /work after each segment</text>
+<rect x="144.0" y="2853" width="664.0" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="476.0" y="2886" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">Zenodo</text>
+<text x="476.0" y="2921" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">CINEI v1.1 (DOI)</text>
+<rect x="828.0" y="2853" width="664.0" height="89" rx="8" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1160.0" y="2886" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">data-forge (HK27) / DOKU</text>
+<text x="1160.0" y="2921" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">CINEI v2 release: planned</text>
+<rect x="1512.0" y="2853" width="664.0" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="1844.0" y="2886" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">DKRZ tape archive (atlas)</text>
+<text x="1844.0" y="2921" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">≈ 5.5 TiB of earlier tracer runs</text>
+<rect x="2196.0" y="2853" width="322.0" height="89" rx="8" fill="#ffffff" stroke="#3d8c5a" stroke-width="1.6"/>
+<text x="2357.0" y="2886" font-size="28" font-weight="bold" fill="#1f3a5f" text-anchor="middle">GitHub cinei-km</text>
+<text x="2357.0" y="2921" font-size="28" font-weight="normal" fill="#4a5a6e" text-anchor="middle">code, 0.5 MB</text>
+<rect x="40" y="2981" width="30" height="19" rx="4" fill="#ffffff" stroke="#9aa9bc" stroke-width="1.6"/>
+<text x="80" y="2996" font-size="25" fill="#4a5a6e">input / tool</text>
+<rect x="270" y="2981" width="30" height="19" rx="4" fill="#fff4ec" stroke="#f47230" stroke-width="1.6"/>
+<rect x="304" y="2981" width="30" height="19" rx="4" fill="#eef5fd" stroke="#257de0" stroke-width="1.6"/>
+<text x="346" y="2996" font-size="25" fill="#4a5a6e">product</text>
+<text x="490" y="2996" font-size="25" font-style="italic" fill="#8a6d1f">restricted: licensed data, not redistributed (code is public)</text>
+<text x="40" y="3038" font-size="22" fill="#7a8899">Computation and storage per emission year (inventory) and per simulated month of 30 days (model), current output settings, from sacct and file sizes, 15 Dec 2026 · stages = folders 01–07 of github.com/Luyikeka/cinei-km</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyMzU5YWU5OS1jMDc0LTQwZWQtOGE2NC0xZTU5YWExMWVjY2IAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLEzd1HHxvtPJWbtHHK0PacAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3NTc3MTY3Yi1lMmNhLTQxMjYtOTk0NS1kNTgwNDBiNDQxZTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonL89PpJ6tGQcsOuedd8XEAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBkH7YiBmMkcBPTYuvzLEp+IuimKd+aKLWoGdb3nz3kSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKhqDsUpk9miqxEaNCkfcNIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIgaE3R58o12MfImokX+kOu1Ey4xuMHjzgTzngtcGV4qZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GdRYZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjIzNTlhZTk5LWMwNzQtNDBlZC04YTY0LTFlNTlhYTExZWNjYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRkN2FkNzlmLTBhMWYtNDRkMy05MzdkLTM3MDI0NDc5M2E4ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAGQftiIGYyRwE9Ni6/MsSn4i6KYp35ootagZ1vefPeRKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg3Mha7BIR8bXWrty78p3zrDhEXBAoq8xkw66tV4/InKOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggiJ4SxrGtdV32/QczS5iGHxPP5uKGJLQkZtMDpLjX8Y90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIwYP0zxVK7FYcCBXC4mv5xeubqWpvVO60WHfTmmYSoAfy4Lpz8XsiO8e+OThbp92s9OEA+ZEkyOpjp4T4oedro=</c2pa:manifest></metadata></svg>
